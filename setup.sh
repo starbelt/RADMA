@@ -11,8 +11,8 @@ echo -e "${BLUE}--- Performing Setup ---${NC}"
 # ==========================================
 echo -e "${GREEN}--- Setting up Environment ---${NC}"
 
-# Check/Install python3-venv
-if ! python3 -m venv --help > /dev/null 2>&1; then
+# Check/Install python3-venv (Debian/Ubuntu only; macOS python3 ships venv already)
+if [[ "$(uname -s)" == "Linux" ]] && ! python3 -m venv --help > /dev/null 2>&1; then
     echo "The 'python3-venv' package is missing. Installing it now..."
     sudo apt-get update
     sudo apt-get install -y python3-venv

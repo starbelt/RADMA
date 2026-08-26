@@ -39,6 +39,78 @@ RUN_CONFIG = {
     "A150_2": {"alpha_key": "A150", "depths": ["08", "10", "12"]},
 }
 
+def plot_hardware_cluster(filename="hardware_cluster.pdf", output_dir="."):
+    # Enforce global serif font layout for native LaTeX integration
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+        "mathtext.fontset": "stix"
+    })
+
+    # Hardcoded input data
+    devices = ["Moog Cascade", "Google Coral", "NVIDIA 5090"]
+    tops = np.array([2, 4, 3350])
+    watts = np.array([25, 2, 600])
+
+    x = np.arange(len(devices))
+    group_width = 0.65
+    width = group_width / 2
+
+    # Pulling colors from the requested magma_r map
+    cmap = plt.get_cmap('magma_r')
+    color_tops = cmap(0.3)  # Lighter/warmer
+    color_watts = cmap(0.7) # Darker/cooler
+
+    # Sized (4.5 x 3) to fit cleanly in a slide's quadrant
+    fig, ax = plt.subplots(figsize=(4.5, 3))
+
+    # Plotting the clustered bars
+    bars_tops = ax.bar(x - width/2, tops, width, label='Compute (TOPS)', 
+                       color=color_tops, edgecolor='#333333', linewidth=0.5)
+    bars_watts = ax.bar(x + width/2, watts, width, label='Power (W)', 
+                        color=color_watts, edgecolor='#333333', linewidth=0.5)
+
+    # Log scale is required so the 3350 doesn't crush the 2 and 4 values
+    ax.set_yscale('log')
+
+    # Add horizontal labels on top of the bars
+    # Using a multiplicative offset (height * 1.25) instead of additive due to log scale
+    for bar in bars_tops:
+        height = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width()/2., height * 1.25, 
+                f"{int(height)}", ha='center', va='bottom', fontsize=9, rotation=0)
+
+    for bar in bars_watts:
+        height = bar.get_height()
+        ax.text(bar.get_x() + bar.get_width()/2., height * 1.25, 
+                f"{int(height)}", ha='center', va='bottom', fontsize=9, rotation=0)
+
+    # Styling and typography adjustments
+    ax.set_ylabel("Value (Log Scale)", fontsize=11)
+    ax.set_xticks(x)
+    ax.set_xticklabels(devices, fontsize=10)
+    
+    ax.tick_params(axis="y", labelsize=10)
+    ax.grid(False)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    
+    # Headroom to ensure the top label on the 3350 bar isn't cut off
+    ax.set_ylim(0.5, 30000)
+
+    # Clean legend placement
+    ax.legend(loc='upper left', fontsize=9, frameon=False, ncol=2)
+
+    # Save logic matching your example
+    pdf_filename = Path(filename).with_suffix('.pdf')
+    output_path = Path(output_dir) / pdf_filename
+    
+    plt.tight_layout()
+    # transparent=True allows the dark mode slide background to show through if converted to png/svg
+    plt.savefig(output_path, format='pdf', bbox_inches="tight", transparent=True) 
+    print(f"[PLOT] Saved {output_path}")
+    plt.close(fig)
+
 def plot_switching_metrics(
     switching_json="model_switching_results.json", 
     inference_json="src/data/modeldata/compiled_characterization.json", 
@@ -257,5 +329,6 @@ def process_sweeps():
     print(f"\nExtraction complete. Results saved to {OUTPUT_FILE}")
 
 if __name__ == "__main__":
-    plot_switching_metrics()
+    plot_hardware_cluster()
+    #plot_switching_metrics()
     #process_sweeps()

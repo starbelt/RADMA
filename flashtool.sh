@@ -34,7 +34,11 @@ fi
 
 if [ "$DO_BUILD" = true ]; then
     echo "=== Calculating Build Jobs ==="
-    TOTAL_CORES=$(nproc)
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        TOTAL_CORES=$(sysctl -n hw.logicalcpu)
+    else
+        TOTAL_CORES=$(nproc)
+    fi
     JOBS=$(( (TOTAL_CORES * 3 + 3) / 4 ))
     echo "Running Make with -j$JOBS"
 
