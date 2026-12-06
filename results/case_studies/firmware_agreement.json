@@ -1,0 +1,259 @@
+{
+  "firmware_models": [
+    "Grid A0.50 D02",
+    "Grid A0.50 D04",
+    "Grid A0.75 D02",
+    "Grid A0.75 D04",
+    "Grid A1.00 D02",
+    "Grid A1.00 D04",
+    "Grid A1.25 D02",
+    "Grid A1.25 D06"
+  ],
+  "tiles_per_frame_simulator": 361,
+  "kNumTiles_firmware": 334,
+  "python_rule": "continuous n = min(T/tau, E/e, N_sim), argmax a*n (selection_case_studies._select_model)",
+  "python_fw_discrete": "floor(n), capped at the harness tile count, skip n <= 0 (RadmaScheduler logic)",
+  "builds": {
+    "firmware_as_is": "g++ -std=c++17 -O2 -I src/libs tests/host_harness/frame_budget_harness.cc src/libs/radma_scheduler.cc -o tests/build_test/frame_budget_harness",
+    "firmware_kNumTiles_361": "g++ -std=c++17 -O2 -I <copy of src/libs with kNumTiles=361> tests/host_harness/frame_budget_harness.cc <copy of src/libs with kNumTiles=361>/radma_scheduler.cc -o tests/build_test/frame_budget_harness_tiles361"
+  },
+  "files": {
+    "../../../results/case_studies/eleo/switching_suite/eLEO_a_greedy_nocost/eLEO_a_greedy_nocost_frame_budgets.csv": {
+      "firmware_as_is": {
+        "frames": 3242,
+        "firmware_tile_cap": 334,
+        "agree_python_rule": 2826,
+        "agree_python_rule_frac": 0.8716841455891425,
+        "agree_python_fw_discrete": 3242,
+        "agree_python_fw_discrete_frac": 1.0,
+        "firmware_selection_counts": {
+          "Grid A1.25 D06": 1428,
+          "Grid A1.00 D04": 240,
+          "Grid A1.00 D02": 57,
+          "Grid A0.75 D04": 49,
+          "Grid A0.75 D02": 1418,
+          "Grid A1.25 D02": 50
+        },
+        "python_rule_selection_counts": {
+          "Grid A1.25 D06": 1304,
+          "Grid A1.00 D04": 228,
+          "Grid A1.00 D02": 54,
+          "Grid A0.75 D04": 47,
+          "Grid A0.75 D02": 1563,
+          "Grid A1.25 D02": 46
+        },
+        "first_mismatches_vs_python_rule": [
+          {
+            "frame": 60,
+            "time_ms": 5787.453125,
+            "energy_mj": 5309.104492,
+            "firmware": "Grid A1.25 D06",
+            "python_rule": "Grid A1.00 D04"
+          },
+          {
+            "frame": 61,
+            "time_ms": 5765.941895,
+            "energy_mj": 5289.997559,
+            "firmware": "Grid A1.25 D06",
+            "python_rule": "Grid A1.00 D04"
+          },
+          {
+            "frame": 62,
+            "time_ms": 5744.547852,
+            "energy_mj": 5270.972168,
+            "firmware": "Grid A1.25 D06",
+            "python_rule": "Grid A1.00 D04"
+          },
+          {
+            "frame": 63,
+            "time_ms": 5725.331055,
+            "energy_mj": 5253.86377,
+            "firmware": "Grid A1.25 D06",
+            "python_rule": "Grid A1.00 D04"
+          },
+          {
+            "frame": 64,
+            "time_ms": 5702.190918,
+            "energy_mj": 5233.23877,
+            "firmware": "Grid A1.25 D06",
+            "python_rule": "Grid A1.00 D04"
+          }
+        ]
+      },
+      "firmware_kNumTiles_361": {
+        "frames": 3242,
+        "firmware_tile_cap": 361,
+        "agree_python_rule": 3224,
+        "agree_python_rule_frac": 0.9944478716841456,
+        "agree_python_fw_discrete": 3242,
+        "agree_python_fw_discrete_frac": 1.0,
+        "firmware_selection_counts": {
+          "Grid A1.25 D06": 1300,
+          "Grid A1.00 D04": 228,
+          "Grid A1.00 D02": 54,
+          "Grid A0.75 D04": 51,
+          "Grid A0.75 D02": 1564,
+          "Grid A1.25 D02": 45
+        },
+        "python_rule_selection_counts": {
+          "Grid A1.25 D06": 1304,
+          "Grid A1.00 D04": 228,
+          "Grid A1.00 D02": 54,
+          "Grid A0.75 D04": 47,
+          "Grid A0.75 D02": 1563,
+          "Grid A1.25 D02": 46
+        },
+        "first_mismatches_vs_python_rule": [
+          {
+            "frame": 59,
+            "time_ms": 5810.963379,
+            "energy_mj": 5329.958496,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.25 D06"
+          },
+          {
+            "frame": 139,
+            "time_ms": 4366.039551,
+            "energy_mj": 4016.974121,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 677,
+            "time_ms": 4365.000488,
+            "energy_mj": 4159.621094,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 688,
+            "time_ms": 4528.987305,
+            "energy_mj": 4320.98877,
+            "firmware": "Grid A1.00 D02",
+            "python_rule": "Grid A1.00 D04"
+          },
+          {
+            "frame": 1175,
+            "time_ms": 5097.844727,
+            "energy_mj": 5448.796387,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.25 D06"
+          }
+        ]
+      }
+    },
+    "../../../results/case_studies/sso/switching_suite/SSO_a_greedy_nocost/SSO_a_greedy_nocost_frame_budgets.csv": {
+      "firmware_as_is": {
+        "frames": 1780,
+        "firmware_tile_cap": 334,
+        "agree_python_rule": 459,
+        "agree_python_rule_frac": 0.25786516853932584,
+        "agree_python_fw_discrete": 1780,
+        "agree_python_fw_discrete_frac": 1.0,
+        "firmware_selection_counts": {
+          "Grid A1.00 D04": 1692,
+          "Grid A1.00 D02": 68,
+          "Grid A1.25 D06": 20
+        },
+        "python_rule_selection_counts": {
+          "Grid A1.00 D02": 1388,
+          "Grid A1.00 D04": 373,
+          "Grid A1.25 D06": 19
+        },
+        "first_mismatches_vs_python_rule": [
+          {
+            "frame": 0,
+            "time_ms": 9624.367188,
+            "energy_mj": 4073.807373,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 1,
+            "time_ms": 9624.667969,
+            "energy_mj": 4074.181885,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 2,
+            "time_ms": 9624.84375,
+            "energy_mj": 4074.490967,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 3,
+            "time_ms": 9624.918945,
+            "energy_mj": 4074.784912,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 4,
+            "time_ms": 9624.865234,
+            "energy_mj": 4075.012695,
+            "firmware": "Grid A1.00 D04",
+            "python_rule": "Grid A1.00 D02"
+          }
+        ]
+      },
+      "firmware_kNumTiles_361": {
+        "frames": 1780,
+        "firmware_tile_cap": 361,
+        "agree_python_rule": 1676,
+        "agree_python_rule_frac": 0.9415730337078652,
+        "agree_python_fw_discrete": 1780,
+        "agree_python_fw_discrete_frac": 1.0,
+        "firmware_selection_counts": {
+          "Grid A1.00 D02": 1412,
+          "Grid A0.75 D04": 40,
+          "Grid A1.00 D04": 309,
+          "Grid A1.25 D06": 19
+        },
+        "python_rule_selection_counts": {
+          "Grid A1.00 D02": 1388,
+          "Grid A1.00 D04": 373,
+          "Grid A1.25 D06": 19
+        },
+        "first_mismatches_vs_python_rule": [
+          {
+            "frame": 132,
+            "time_ms": 9144.942383,
+            "energy_mj": 3887.301758,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 133,
+            "time_ms": 9142.865234,
+            "energy_mj": 3886.418457,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 134,
+            "time_ms": 9141.095703,
+            "energy_mj": 3885.66626,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 135,
+            "time_ms": 9139.332031,
+            "energy_mj": 3884.916748,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          },
+          {
+            "frame": 136,
+            "time_ms": 9137.661133,
+            "energy_mj": 3884.206543,
+            "firmware": "Grid A0.75 D04",
+            "python_rule": "Grid A1.00 D02"
+          }
+        ]
+      }
+    }
+  }
+}

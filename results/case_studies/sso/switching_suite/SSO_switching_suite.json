@@ -1,0 +1,504 @@
+{
+  "orbit": "SSO",
+  "mults": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "policies": [
+    "greedy",
+    "breakeven",
+    "hysteresis"
+  ],
+  "switch_add_s": 0.0,
+  "switch_add_j": 0.0,
+  "charge_initial_load": true,
+  "consistency_check": {
+    "a_cum_correct_infs": 326817.9596288191,
+    "zero_cost_switch_path_cum_correct_infs": 326817.9596288191,
+    "abs_diff": 0.0
+  },
+  "runs": [
+    {
+      "case_name": "SSO_a_greedy_nocost",
+      "variant": "a",
+      "policy": "greedy",
+      "switch_multiplier": 0.0,
+      "cum_correct_infs": 326817.9596288191,
+      "processed_infs": 639354.4736494933,
+      "demand_served_frac": 0.9948510299018923,
+      "model_loads": 20,
+      "model_selection_changes": 19,
+      "switch_time_total_s": 0.0,
+      "switch_energy_total_j": 0.0,
+      "time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 3271.545601404779,
+        "switching": 0.0
+      },
+      "min_soc_frac": 0.4510724989472166,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 970.37065791075,
+        "High_Accuracy": 26.637412740657318,
+        "High_Throughput": 4.237369644829943,
+        "High_Efficiency": 15.482619173347063,
+        "Fastest": 48.77018108074597,
+        "Cheapest": 48.77018108074597
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30533.15757615526,
+        "High_Accuracy": 258073.78132251845,
+        "High_Throughput": 313532.4315477188,
+        "High_Efficiency": 283001.8594731071,
+        "Fastest": 219679.74849169306,
+        "Cheapest": 219679.74849169306
+      }
+    },
+    {
+      "case_name": "SSO_b_greedy_cost_x1",
+      "variant": "b",
+      "policy": "greedy",
+      "switch_multiplier": 1.0,
+      "cum_correct_infs": 310683.6271765902,
+      "processed_infs": 614884.456039869,
+      "demand_served_frac": 0.9567750904598887,
+      "model_loads": 514,
+      "model_selection_changes": 513,
+      "switch_time_total_s": 611.9223022019994,
+      "switch_energy_total_j": 518.8685979422652,
+      "time_in_state_s": {
+        "active": 16163.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 520.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 4244.110712727476,
+        "switching": 23497.45249831869
+      },
+      "min_soc_frac": 0.4509921424816644,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 918.0234149892328,
+        "High_Accuracy": 20.419502384162964,
+        "High_Throughput": -0.9040661316923413,
+        "High_Efficiency": 9.78435426219904,
+        "Fastest": 41.42744439461305,
+        "Cheapest": 41.42744439461305
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30518.318400355864,
+        "High_Accuracy": 258001.08871521955,
+        "High_Throughput": 313518.03757101623,
+        "High_Efficiency": 282994.4478560046,
+        "Fastest": 219677.04253335437,
+        "Cheapest": 219677.04253335437
+      }
+    },
+    {
+      "case_name": "SSO_c_breakeven_cost_x1",
+      "variant": "c",
+      "policy": "breakeven",
+      "switch_multiplier": 1.0,
+      "cum_correct_infs": 326157.51947135787,
+      "processed_infs": 637565.3027802716,
+      "demand_served_frac": 0.9920670367411728,
+      "model_loads": 10,
+      "model_selection_changes": 9,
+      "switch_time_total_s": 13.113960670000004,
+      "switch_energy_total_j": 11.046839300584164,
+      "time_in_state_s": {
+        "active": 16673.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 10.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 4560.792365656828,
+        "switching": 499.9241050180336
+      },
+      "min_soc_frac": 0.4509921424816644,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 968.7270353256247,
+        "High_Accuracy": 26.41710974769145,
+        "High_Throughput": 4.03150070671089,
+        "High_Efficiency": 15.252268001143207,
+        "Fastest": 48.471372206240524,
+        "Cheapest": 48.471372206240524
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30518.318400355864,
+        "High_Accuracy": 258001.08871521955,
+        "High_Throughput": 313518.03757101623,
+        "High_Efficiency": 282994.4478560046,
+        "Fastest": 219677.04253335437,
+        "Cheapest": 219677.04253335437
+      }
+    },
+    {
+      "case_name": "SSO_h_hysteresis_cost_x1",
+      "variant": "h",
+      "policy": "hysteresis",
+      "switch_multiplier": 1.0,
+      "cum_correct_infs": 327025.36471385474,
+      "processed_infs": 641647.8238151111,
+      "demand_served_frac": 0.9984195382462029,
+      "model_loads": 6,
+      "model_selection_changes": 5,
+      "switch_time_total_s": 10.671235368,
+      "switch_energy_total_j": 8.779558455729598,
+      "time_in_state_s": {
+        "active": 16674.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 9.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 571.9400497423858,
+        "switching": 406.2553860658712
+      },
+      "min_soc_frac": 0.4509921424816644,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 971.5707216359647,
+        "High_Accuracy": 26.7534824532558,
+        "High_Throughput": 4.308309418968887,
+        "High_Efficiency": 15.558933113858936,
+        "Fastest": 48.86642725272546,
+        "Cheapest": 48.86642725272546
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30518.318400355864,
+        "High_Accuracy": 258001.08871521955,
+        "High_Throughput": 313518.03757101623,
+        "High_Efficiency": 282994.4478560046,
+        "Fastest": 219677.04253335437,
+        "Cheapest": 219677.04253335437
+      }
+    },
+    {
+      "case_name": "SSO_b_greedy_cost_x2",
+      "variant": "b",
+      "policy": "greedy",
+      "switch_multiplier": 2.0,
+      "cum_correct_infs": 311496.77547716396,
+      "processed_infs": 616637.7070011686,
+      "demand_served_frac": 0.9595031913748151,
+      "model_loads": 250,
+      "model_selection_changes": 149,
+      "switch_time_total_s": 598.8432932120012,
+      "switch_energy_total_j": 507.79939089949175,
+      "time_in_state_s": {
+        "active": 16112.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 571.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 3001.609937398859,
+        "switching": 22986.702312350022
+      },
+      "min_soc_frac": 0.4509842849633288,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 921.1844136992644,
+        "High_Accuracy": 20.768760213674874,
+        "High_Throughput": -0.6401418950747942,
+        "High_Efficiency": 10.074574304595888,
+        "Fastest": 41.79934731283106,
+        "Cheapest": 41.79934731283106
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30503.479224556475,
+        "High_Accuracy": 257928.2712897243,
+        "High_Throughput": 313503.6436427069,
+        "High_Efficiency": 282987.0362389021,
+        "Fastest": 219674.33657501568,
+        "Cheapest": 219674.33657501568
+      }
+    },
+    {
+      "case_name": "SSO_c_breakeven_cost_x2",
+      "variant": "c",
+      "policy": "breakeven",
+      "switch_multiplier": 2.0,
+      "cum_correct_infs": 325896.81052244984,
+      "processed_infs": 637333.7405904018,
+      "demand_served_frac": 0.9917067203711889,
+      "model_loads": 10,
+      "model_selection_changes": 9,
+      "switch_time_total_s": 26.22792134000001,
+      "switch_energy_total_j": 22.093678601168325,
+      "time_in_state_s": {
+        "active": 16658.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 25.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 4292.969396551121,
+        "switching": 999.3092639700325
+      },
+      "min_soc_frac": 0.4509842849633288,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 968.3922582184998,
+        "High_Accuracy": 26.351721311068765,
+        "High_Throughput": 3.9531173340578922,
+        "High_Efficiency": 15.163159010338081,
+        "Fastest": 48.35452133534073,
+        "Cheapest": 48.35452133534073
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30503.479224556475,
+        "High_Accuracy": 257928.2712897243,
+        "High_Throughput": 313503.6436427069,
+        "High_Efficiency": 282987.0362389021,
+        "Fastest": 219674.33657501568,
+        "Cheapest": 219674.33657501568
+      }
+    },
+    {
+      "case_name": "SSO_h_hysteresis_cost_x2",
+      "variant": "h",
+      "policy": "hysteresis",
+      "switch_multiplier": 2.0,
+      "cum_correct_infs": 326726.46704909584,
+      "processed_infs": 641124.3722844244,
+      "demand_served_frac": 0.9976050349997724,
+      "model_loads": 6,
+      "model_selection_changes": 5,
+      "switch_time_total_s": 21.342470736,
+      "switch_energy_total_j": 17.559116911459196,
+      "time_in_state_s": {
+        "active": 16662.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 21.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 689.361173427884,
+        "switching": 812.285793066776
+      },
+      "min_soc_frac": 0.4509842849633288,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 971.11213328763,
+        "High_Accuracy": 26.673383036050463,
+        "High_Throughput": 4.21775748847713,
+        "High_Efficiency": 15.456337290754284,
+        "Fastest": 48.7321970072382,
+        "Cheapest": 48.7321970072382
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30503.479224556475,
+        "High_Accuracy": 257928.2712897243,
+        "High_Throughput": 313503.6436427069,
+        "High_Efficiency": 282987.0362389021,
+        "Fastest": 219674.33657501568,
+        "Cheapest": 219674.33657501568
+      }
+    },
+    {
+      "case_name": "SSO_b_greedy_cost_x5",
+      "variant": "b",
+      "policy": "greedy",
+      "switch_multiplier": 5.0,
+      "cum_correct_infs": 312592.6726555999,
+      "processed_infs": 619114.4248245909,
+      "demand_served_frac": 0.9633570242311702,
+      "model_loads": 96,
+      "model_selection_changes": 92,
+      "switch_time_total_s": 590.8513337599996,
+      "switch_energy_total_j": 500.71965525662773,
+      "time_in_state_s": {
+        "active": 16084.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 599.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 891.6617986246656,
+        "switching": 22619.932627695118
+      },
+      "min_soc_frac": 0.4509528548899864,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 926.2748801603556,
+        "High_Accuracy": 21.296376619449656,
+        "High_Throughput": -0.27684177162566537,
+        "High_Efficiency": 10.470514706284218,
+        "Fastest": 42.303479570457924,
+        "Cheapest": 42.303479570457924
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30458.961697158295,
+        "High_Accuracy": 257709.81901323854,
+        "High_Throughput": 313460.4621523685,
+        "High_Efficiency": 282964.8015008459,
+        "Fastest": 219666.21870326623,
+        "Cheapest": 219666.21870326623
+      }
+    },
+    {
+      "case_name": "SSO_c_breakeven_cost_x5",
+      "variant": "c",
+      "policy": "breakeven",
+      "switch_multiplier": 5.0,
+      "cum_correct_infs": 325978.39684974775,
+      "processed_infs": 638232.513576573,
+      "demand_served_frac": 0.9931052328830926,
+      "model_loads": 6,
+      "model_selection_changes": 5,
+      "switch_time_total_s": 39.341882010000006,
+      "switch_energy_total_j": 33.14051790175248,
+      "time_in_state_s": {
+        "active": 16644.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 39.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 2883.8207892309747,
+        "switching": 1509.6848851199838
+      },
+      "min_soc_frac": 0.4509528548899864,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 970.2216316197026,
+        "High_Accuracy": 26.490483792160923,
+        "High_Throughput": 3.9934652719597086,
+        "High_Efficiency": 15.20104094953071,
+        "Fastest": 48.39714489285774,
+        "Cheapest": 48.39714489285774
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30458.961697158295,
+        "High_Accuracy": 257709.81901323854,
+        "High_Throughput": 313460.4621523685,
+        "High_Efficiency": 282964.8015008459,
+        "Fastest": 219666.21870326623,
+        "Cheapest": 219666.21870326623
+      }
+    },
+    {
+      "case_name": "SSO_h_hysteresis_cost_x5",
+      "variant": "h",
+      "policy": "hysteresis",
+      "switch_multiplier": 5.0,
+      "cum_correct_infs": 325859.49613617786,
+      "processed_infs": 639646.6891965761,
+      "demand_served_frac": 0.9953057243631812,
+      "model_loads": 6,
+      "model_selection_changes": 5,
+      "switch_time_total_s": 53.35617683999999,
+      "switch_energy_total_j": 43.89779227864797,
+      "time_in_state_s": {
+        "active": 16629.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 54.0
+      },
+      "dropped_infs": {
+        "recharge_or_no_budget": 37.50969225008378,
+        "time_limit": 0.0,
+        "energy_limit": 950.6321956687663,
+        "switching": 2028.6978586564715
+      },
+      "min_soc_frac": 0.4509528548899864,
+      "time_below_disable_s": 0.0,
+      "improvement_pct_vs_baseline": {
+        "True_Naive": 969.8312679731932,
+        "High_Accuracy": 26.444346351986876,
+        "High_Throughput": 3.9555336257311975,
+        "High_Efficiency": 15.159021336865376,
+        "Fastest": 48.343016991775905,
+        "Cheapest": 48.343016991775905
+      },
+      "baseline_cum_correct_infs": {
+        "True_Naive": 30458.961697158295,
+        "High_Accuracy": 257709.81901323854,
+        "High_Throughput": 313460.4621523685,
+        "High_Efficiency": 282964.8015008459,
+        "Fastest": 219666.21870326623,
+        "Cheapest": 219666.21870326623
+      }
+    }
+  ],
+  "run_meta": {
+    "command": "run_sim.py suite --orbit eLEO SSO --policies greedy breakeven hysteresis",
+    "inputs": {
+      "model_json": {
+        "path": "data/compiled_characterization.json",
+        "sha256": "7572a93f837032b5d9d5cfd71ee9bfac26c096183a0a853e41e5426a43650db9"
+      },
+      "switching_json": {
+        "path": "model_switching_results.json",
+        "sha256": "61499a3f53fb6af2347c6ddbfc0fa081804ef3e71b9139c1b48918f0799bdd99"
+      },
+      "SSO_Sat_Classical_Orbit_Elements.csv": {
+        "path": "data/stk/SSO_Sat_Classical_Orbit_Elements.csv",
+        "sha256": "3ca41a34c914dbc4c8e551a8e09649a50bff534878ee3d8a9459d2cc8845c4c5"
+      },
+      "SSO_Sat_Fixed_Position_Velocity.csv": {
+        "path": "data/stk/SSO_Sat_Fixed_Position_Velocity.csv",
+        "sha256": "b98d0ab0096e25b2bdf933b3e11d6b1431c819b17abcc3b1399350d2e9a7b840"
+      },
+      "SSO_Sat_LLA_Position.csv": {
+        "path": "data/stk/SSO_Sat_LLA_Position.csv",
+        "sha256": "66fb2b0cc32b1aac17e90797a0da8e0089e8792f18ef4e4608a647eee890a5bb"
+      },
+      "SSO_Sat_Lighting_Times.csv": {
+        "path": "data/stk/SSO_Sat_Lighting_Times.csv",
+        "sha256": "799cd8049a254874463da530650a69e710e6a560b0e3c6daa664708d90e28465"
+      }
+    },
+    "git_commit": "02ae6f183b4abf0094e01704cc4a21fe08c48b1e",
+    "git_dirty": true
+  }
+}

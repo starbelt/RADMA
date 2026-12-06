@@ -1,0 +1,691 @@
+{
+  "case_name": "eLEO_h_hysteresis_cost_x2",
+  "sat_prefix": "eLEO",
+  "num_orbits_arg": 3,
+  "model_source": "Custom",
+  "run_meta": {
+    "command": "run_sim.py suite --orbit eLEO SSO --policies greedy breakeven hysteresis",
+    "inputs": {
+      "model_json": {
+        "path": "data/compiled_characterization.json",
+        "sha256": "7572a93f837032b5d9d5cfd71ee9bfac26c096183a0a853e41e5426a43650db9"
+      },
+      "switching_json": {
+        "path": "model_switching_results.json",
+        "sha256": "61499a3f53fb6af2347c6ddbfc0fa081804ef3e71b9139c1b48918f0799bdd99"
+      },
+      "eLEO_Sat_Classical_Orbit_Elements.csv": {
+        "path": "data/stk/eLEO_Sat_Classical_Orbit_Elements.csv",
+        "sha256": "842bb3ae2d9226312d6569c11c711276da007cda976decc547b399a424d1228f"
+      },
+      "eLEO_Sat_Fixed_Position_Velocity.csv": {
+        "path": "data/stk/eLEO_Sat_Fixed_Position_Velocity.csv",
+        "sha256": "bf9bfcd6d03bb537735dbaa411eb15f0838c39478c4f1f7ab11c78fd8068f0c3"
+      },
+      "eLEO_Sat_LLA_Position.csv": {
+        "path": "data/stk/eLEO_Sat_LLA_Position.csv",
+        "sha256": "6c70590281f171f03f688105f7e480361c98d0d228084398abd63878ce779990"
+      },
+      "eLEO_Sat_Lighting_Times.csv": {
+        "path": "data/stk/eLEO_Sat_Lighting_Times.csv",
+        "sha256": "3f9237f6f320009a021bc8c5b5059ed6fc22746f0c08bd46a4958faa62fbc04c"
+      }
+    },
+    "git_commit": "02ae6f183b4abf0094e01704cc4a21fe08c48b1e",
+    "git_dirty": true,
+    "variant": "h",
+    "switch_multiplier": 2.0,
+    "switch_add_s": 0.0,
+    "switch_add_j": 0.0
+  },
+  "config": {
+    "pixel_pitch_um": 2.2,
+    "sensor_res": 4096,
+    "tpu_dim": 224,
+    "system_baseload_mw": 200.0,
+    "sim_dt_s": 1.0,
+    "alt_threshold_km": 600.0,
+    "low_alt_target_km": 200.0,
+    "low_alt_min_px": 5,
+    "high_alt_target_km": 600.0,
+    "high_alt_min_px": 2,
+    "initial_charge_pct": 0.451,
+    "compute_enable_pct": 0.65,
+    "compute_disable_pct": 0.45,
+    "budget_horizon_frames": 3,
+    "eclipse_illumination_pct": 0.05,
+    "hard_min_infs": 0.0,
+    "hard_min_infj": 0.0,
+    "earth_radius_km": 6378.137,
+    "ground_speed_mode": "surface",
+    "tile_count_mode": "ceil",
+    "baseline_mode": "paper",
+    "switch_policy": "hysteresis",
+    "breakeven_margin": 1.0,
+    "breakeven_lookahead_s": 6000.0,
+    "breakeven_stay": "pairwise",
+    "switch_hysteresis_frac": 0.05,
+    "switch_min_dwell_s": 30.0,
+    "charge_initial_load": true,
+    "focal_length_mm": 85.0,
+    "battery_capacity_wh": 1.5,
+    "solar_generation_mw": 1800.0
+  },
+  "events": [],
+  "switching": {
+    "policy": "hysteresis",
+    "charge_initial_load": true,
+    "per_model": {
+      "Grid A0.25 D02": {
+        "s": 0.4220866480000005,
+        "sigma": 0.3516587512415863,
+        "s_meas": 0.21104332400000025,
+        "sigma_meas": 0.17582937562079315,
+        "size_mb": 0.602752,
+        "source": "measured"
+      },
+      "Grid A0.25 D04": {
+        "s": 0.4709506920000006,
+        "sigma": 0.3896173184000105,
+        "s_meas": 0.2354753460000003,
+        "sigma_meas": 0.19480865920000526,
+        "size_mb": 0.664192,
+        "source": "measured"
+      },
+      "Grid A0.25 D06": {
+        "s": 0.5053380440000002,
+        "sigma": 0.4198319993824432,
+        "s_meas": 0.2526690220000001,
+        "sigma_meas": 0.2099159996912216,
+        "size_mb": 0.725632,
+        "source": "measured"
+      },
+      "Grid A0.25 D08": {
+        "s": 0.5529573080000034,
+        "sigma": 0.4716105373024934,
+        "s_meas": 0.2764786540000017,
+        "sigma_meas": 0.2358052686512467,
+        "size_mb": 0.787072,
+        "source": "measured"
+      },
+      "Grid A0.25 D10": {
+        "s": 0.5873055919999999,
+        "sigma": 0.504238292313418,
+        "s_meas": 0.29365279599999994,
+        "sigma_meas": 0.252119146156709,
+        "size_mb": 0.848512,
+        "source": "measured"
+      },
+      "Grid A0.25 D12": {
+        "s": 0.6095530599999996,
+        "sigma": 0.5273075298048664,
+        "s_meas": 0.3047765299999998,
+        "sigma_meas": 0.2636537649024332,
+        "size_mb": 0.905856,
+        "source": "measured"
+      },
+      "Grid A0.5 D02": {
+        "s": 0.8974168439999994,
+        "sigma": 0.7875644910943904,
+        "s_meas": 0.4487084219999997,
+        "sigma_meas": 0.3937822455471952,
+        "size_mb": 1.364608,
+        "source": "measured"
+      },
+      "Grid A0.5 D04": {
+        "s": 1.021015448,
+        "sigma": 0.8806812560448656,
+        "s_meas": 0.510507724,
+        "sigma_meas": 0.4403406280224328,
+        "size_mb": 1.540736,
+        "source": "measured"
+      },
+      "Grid A0.5 D06": {
+        "s": 1.1273635320000004,
+        "sigma": 0.968213443420813,
+        "s_meas": 0.5636817660000002,
+        "sigma_meas": 0.4841067217104065,
+        "size_mb": 1.712768,
+        "source": "measured"
+      },
+      "Grid A0.5 D08": {
+        "s": 1.2408839039999968,
+        "sigma": 1.0794701012449162,
+        "s_meas": 0.6204419519999984,
+        "sigma_meas": 0.5397350506224581,
+        "size_mb": 1.888896,
+        "source": "measured"
+      },
+      "Grid A0.5 D10": {
+        "s": 1.3621062120000005,
+        "sigma": 1.2082240867167418,
+        "s_meas": 0.6810531060000002,
+        "sigma_meas": 0.6041120433583709,
+        "size_mb": 2.065024,
+        "source": "measured"
+      },
+      "Grid A0.5 D12": {
+        "s": 1.4490720879999976,
+        "sigma": 1.291457341769703,
+        "s_meas": 0.7245360439999988,
+        "sigma_meas": 0.6457286708848515,
+        "size_mb": 2.237056,
+        "source": "measured"
+      },
+      "Grid A0.75 D02": {
+        "s": 1.5731453680000005,
+        "sigma": 1.3412675645184078,
+        "s_meas": 0.7865726840000002,
+        "sigma_meas": 0.6706337822592039,
+        "size_mb": 2.429568,
+        "source": "measured"
+      },
+      "Grid A0.75 D04": {
+        "s": 1.812803292,
+        "sigma": 1.578465433436747,
+        "s_meas": 0.906401646,
+        "sigma_meas": 0.7892327167183735,
+        "size_mb": 2.78592,
+        "source": "measured"
+      },
+      "Grid A0.75 D06": {
+        "s": 2.0501012359999997,
+        "sigma": 1.774484633148674,
+        "s_meas": 1.0250506179999999,
+        "sigma_meas": 0.887242316574337,
+        "size_mb": 3.138176,
+        "source": "measured"
+      },
+      "Grid A0.75 D08": {
+        "s": 2.247215564000001,
+        "sigma": 1.9618892446336695,
+        "s_meas": 1.1236077820000006,
+        "sigma_meas": 0.9809446223168348,
+        "size_mb": 3.494528,
+        "source": "measured"
+      },
+      "Grid A0.75 D10": {
+        "s": 2.506285104,
+        "sigma": 2.174021959347248,
+        "s_meas": 1.253142552,
+        "sigma_meas": 1.087010979673624,
+        "size_mb": 3.842688,
+        "source": "measured"
+      },
+      "Grid A0.75 D12": {
+        "s": 2.666280204000003,
+        "sigma": 2.334889962777644,
+        "s_meas": 1.3331401020000015,
+        "sigma_meas": 1.167444981388822,
+        "size_mb": 4.194944,
+        "source": "measured"
+      },
+      "Grid A1.0 D02": {
+        "s": 2.4265748240000002,
+        "sigma": 2.0442208825312127,
+        "s_meas": 1.2132874120000001,
+        "sigma_meas": 1.0221104412656064,
+        "size_mb": 3.781248,
+        "source": "measured"
+      },
+      "Grid A1.0 D04": {
+        "s": 2.8190094440000006,
+        "sigma": 2.374514837702452,
+        "s_meas": 1.4095047220000003,
+        "sigma_meas": 1.187257418851226,
+        "size_mb": 4.379264,
+        "source": "measured"
+      },
+      "Grid A1.0 D06": {
+        "s": 3.211757979999998,
+        "sigma": 2.7224067847679203,
+        "s_meas": 1.605878989999999,
+        "sigma_meas": 1.3612033923839602,
+        "size_mb": 4.973184,
+        "source": "measured"
+      },
+      "Grid A1.0 D08": {
+        "s": 3.5940924920000015,
+        "sigma": 3.072917223702381,
+        "s_meas": 1.7970462460000007,
+        "sigma_meas": 1.5364586118511905,
+        "size_mb": 5.5712,
+        "source": "measured"
+      },
+      "Grid A1.0 D10": {
+        "s": 4.060447959999998,
+        "sigma": 3.436809650700833,
+        "s_meas": 2.030223979999999,
+        "sigma_meas": 1.7184048253504165,
+        "size_mb": 6.169216,
+        "source": "measured"
+      },
+      "Grid A1.0 D12": {
+        "s": 4.4022487280000036,
+        "sigma": 3.789676086403401,
+        "s_meas": 2.2011243640000018,
+        "sigma_meas": 1.8948380432017005,
+        "size_mb": 6.767232,
+        "source": "measured"
+      },
+      "Grid A1.25 D02": {
+        "s": 3.4930937999999996,
+        "sigma": 2.97223336804802,
+        "s_meas": 1.7465468999999998,
+        "sigma_meas": 1.48611668402401,
+        "size_mb": 5.423744,
+        "source": "measured"
+      },
+      "Grid A1.25 D04": {
+        "s": 4.014173708000001,
+        "sigma": 3.480058978086394,
+        "s_meas": 2.0070868540000006,
+        "sigma_meas": 1.740029489043197,
+        "size_mb": 6.333056,
+        "source": "measured"
+      },
+      "Grid A1.25 D06": {
+        "s": 4.749163580000001,
+        "sigma": 4.071529220486162,
+        "s_meas": 2.3745817900000006,
+        "sigma_meas": 2.035764610243081,
+        "size_mb": 7.242368,
+        "source": "measured"
+      },
+      "Grid A1.25 D08": {
+        "s": 5.3166635840000005,
+        "sigma": 4.343741561878362,
+        "s_meas": 2.6583317920000002,
+        "sigma_meas": 2.171870780939181,
+        "size_mb": 8.147584,
+        "source": "measured"
+      },
+      "Grid A1.25 D10": {
+        "s": 5.859017548000001,
+        "sigma": 4.752918693161526,
+        "s_meas": 2.9295087740000003,
+        "sigma_meas": 2.376459346580763,
+        "size_mb": 9.056896,
+        "source": "measured"
+      },
+      "Grid A1.25 D12": {
+        "s": 6.429173563999999,
+        "sigma": 5.724246325804913,
+        "s_meas": 3.2145867819999996,
+        "sigma_meas": 2.8621231629024564,
+        "size_mb": 9.970304,
+        "source": "measured"
+      },
+      "Grid A1.5 D02": {
+        "s": 4.687582088,
+        "sigma": 3.808818087955186,
+        "s_meas": 2.343791044,
+        "sigma_meas": 1.904409043977593,
+        "size_mb": 7.348864,
+        "source": "measured"
+      },
+      "Grid A1.5 D04": {
+        "s": 5.523308224000001,
+        "sigma": 4.543254947788633,
+        "s_meas": 2.7616541120000004,
+        "sigma_meas": 2.2716274738943163,
+        "size_mb": 8.635008,
+        "source": "measured"
+      },
+      "Grid A1.5 D06": {
+        "s": 6.484135224000003,
+        "sigma": 5.901506071046061,
+        "s_meas": 3.2420676120000014,
+        "sigma_meas": 2.9507530355230305,
+        "size_mb": 9.921152,
+        "source": "measured"
+      },
+      "Grid A1.5 D08": {
+        "s": 7.3048136480000005,
+        "sigma": 6.0170337502529545,
+        "s_meas": 3.6524068240000003,
+        "sigma_meas": 3.0085168751264773,
+        "size_mb": 11.207296,
+        "source": "measured"
+      },
+      "Grid A1.5 D10": {
+        "s": 8.316098624000002,
+        "sigma": 7.145495808803378,
+        "s_meas": 4.158049312000001,
+        "sigma_meas": 3.572747904401689,
+        "size_mb": 12.489344,
+        "source": "measured"
+      },
+      "Grid A1.5 D12": {
+        "s": 8.943513359999997,
+        "sigma": 7.534775577862626,
+        "s_meas": 4.471756679999999,
+        "sigma_meas": 3.767387788931313,
+        "size_mb": 13.771392,
+        "source": "measured"
+      }
+    }
+  },
+  "sim": {
+    "window": {
+      "mode": "periods",
+      "num_orbits": 3.0,
+      "start_epsec": 3897.222,
+      "window_s": 16682.605815177594,
+      "nodal_period_s": 5560.868605059198,
+      "keplerian_period_s": 5553.624271252228,
+      "n_node_crossings": 15.0
+    },
+    "dt_s": 1.0,
+    "n_epochs": 16683,
+    "duration_s": 16683.0,
+    "sunlit_s_total": 10047.0,
+    "eclipse_s_total": 6636.0,
+    "lighting_phases": [
+      {
+        "lit": true,
+        "duration_s": 3349.0
+      },
+      {
+        "lit": false,
+        "duration_s": 2213.0
+      },
+      {
+        "lit": true,
+        "duration_s": 3349.0
+      },
+      {
+        "lit": false,
+        "duration_s": 2213.0
+      },
+      {
+        "lit": true,
+        "duration_s": 3349.0
+      },
+      {
+        "lit": false,
+        "duration_s": 2210.0
+      }
+    ],
+    "sunlit_phase_s_interior_mean": 3349.0,
+    "eclipse_phase_s_interior_mean": 2213.0,
+    "alt_km_min": 200.0003293,
+    "alt_km_max": 600.005495996,
+    "dwell_time_s_min": 2.742008009061873,
+    "dwell_time_s_max": 9.243470994896773,
+    "max_demand_infs_per_s": 131.65534119774853
+  },
+  "total_demand_infs": 1170627.310900539,
+  "radma": {
+    "cum_correct_infs": 537831.2270177242,
+    "processed_infs": 1041998.4623027609,
+    "demand_served_frac": 0.8901197269190426,
+    "dropped_infs": {
+      "recharge_or_no_budget": 0.0,
+      "time_limit": 124417.33113248045,
+      "energy_limit": 1279.3470726232724,
+      "switching": 2932.1703926614564
+    },
+    "time_in_state_s": {
+      "active": 16650.0,
+      "blind": 0.0,
+      "blocked": 0.0,
+      "recharge_lock": 0.0,
+      "no_budget": 0.0,
+      "switching": 33.0
+    },
+    "active_time_limited_s": 5237.0,
+    "active_energy_limited_s": 368.0,
+    "min_soc_frac": 0.45113753425746955,
+    "min_battery_wh": 0.6767063013862044,
+    "final_soc_frac": 0.6891918990185322,
+    "time_below_disable_s": 0.0,
+    "t_first_below_disable_s": null,
+    "t_first_recharge_lock_s": null,
+    "model_selection_changes": 11,
+    "model_loads": 12,
+    "switch_time_total_s": 40.966297508,
+    "switch_energy_total_j": 34.549522942425035,
+    "switches_rejected_epochs": 4798,
+    "model_utilization_pct": {
+      "Grid A1.25 D06": 39.61561561561562,
+      "Grid A0.75 D02": 31.26726726726727,
+      "Grid A1.0 D04": 24.01801801801802,
+      "Grid A1.5 D02": 2.6066066066066065,
+      "Grid A1.25 D02": 2.4924924924924925
+    },
+    "model_utilization_sunlit_pct": {
+      "Grid A0.75 D02": 51.987217894947065,
+      "Grid A1.25 D06": 21.69962053125624,
+      "Grid A1.0 D04": 17.835030956660674,
+      "Grid A1.5 D02": 4.333932494507689,
+      "Grid A1.25 D02": 4.14419812262832
+    },
+    "model_utilization_eclipse_pct": {
+      "Grid A1.25 D06": 66.65159734779988,
+      "Grid A1.0 D04": 33.34840265220012
+    },
+    "at_max_alt": {
+      "t_rel_s": 15550.0,
+      "alt_km": 600.005495996,
+      "dwell_time_s": 9.24347059229041,
+      "demand_infs_per_s": 39.05459495928887,
+      "model": "Grid A1.25 D06",
+      "state": "active"
+    },
+    "at_min_alt": {
+      "t_rel_s": 1661.0,
+      "alt_km": 200.0003293,
+      "dwell_time_s": 2.742008009061873,
+      "demand_infs_per_s": 131.65534119774853,
+      "model": "Grid A0.75 D02",
+      "state": "active"
+    }
+  },
+  "baselines": {
+    "True_Naive": {
+      "cum_correct_infs": 55724.34057278495,
+      "processed_infs": 100035.68507297011,
+      "demand_served_frac": 0.08545476783385035,
+      "dropped_infs": {
+        "recharge_or_no_budget": 0.0,
+        "time_limit": 1070173.2310439625,
+        "energy_limit": 0.0,
+        "switching": 418.39478357101257
+      },
+      "time_in_state_s": {
+        "active": 16675.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 8.0
+      },
+      "active_time_limited_s": 16675.0,
+      "active_energy_limited_s": 0.0,
+      "min_soc_frac": 0.45113717841850026,
+      "min_battery_wh": 0.6767057676277504,
+      "final_soc_frac": 0.6256915626042486,
+      "time_below_disable_s": 0.0,
+      "t_first_below_disable_s": null,
+      "t_first_recharge_lock_s": null,
+      "model": "Grid A1.5 D10",
+      "model_acc": 0.557044623947,
+      "model_lat_s": 0.1666873565089,
+      "model_eng_j": 0.1341166140066,
+      "switch_time_total_s": 8.316098624000002,
+      "switch_energy_total_j": 7.145495808803379,
+      "radma_improvement_pct": 865.1639148878398
+    },
+    "High_Accuracy": {
+      "cum_correct_infs": 511550.8100811233,
+      "processed_infs": 934784.7727748612,
+      "demand_served_frac": 0.7985332001657734,
+      "dropped_infs": {
+        "recharge_or_no_budget": 0.0,
+        "time_limit": 235603.7990797697,
+        "energy_limit": 0.0,
+        "switching": 238.73904603412709
+      },
+      "time_in_state_s": {
+        "active": 16679.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 4.0
+      },
+      "active_time_limited_s": 6787.0,
+      "active_energy_limited_s": 0.0,
+      "min_soc_frac": 0.45113753425746955,
+      "min_battery_wh": 0.6767063013862044,
+      "final_soc_frac": 0.6435346956652552,
+      "time_below_disable_s": 0.0,
+      "t_first_below_disable_s": null,
+      "t_first_recharge_lock_s": null,
+      "model": "Grid A1.25 D06",
+      "model_acc": 0.5472391345900001,
+      "model_lat_s": 0.014622178133200001,
+      "model_eng_j": 0.0152992234477,
+      "switch_time_total_s": 4.749163580000001,
+      "switch_energy_total_j": 4.071529220486162,
+      "radma_improvement_pct": 5.137401098521033
+    },
+    "High_Throughput": {
+      "cum_correct_infs": 511459.5067629265,
+      "processed_infs": 1048364.8211612597,
+      "demand_served_frac": 0.8955581433981535,
+      "dropped_infs": {
+        "recharge_or_no_budget": 0.0,
+        "time_limit": 122183.46453003686,
+        "energy_limit": 0.0,
+        "switching": 79.02520921943733
+      },
+      "time_in_state_s": {
+        "active": 16682.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 1.0
+      },
+      "active_time_limited_s": 4709.0,
+      "active_energy_limited_s": 0.0,
+      "min_soc_frac": 0.4511384069572875,
+      "min_battery_wh": 0.6767076104359313,
+      "final_soc_frac": 0.7850475224645809,
+      "time_below_disable_s": 0.0,
+      "t_first_below_disable_s": null,
+      "t_first_recharge_lock_s": null,
+      "model": "Grid A0.75 D02",
+      "model_acc": 0.48786404926899996,
+      "model_lat_s": 0.011320643065800001,
+      "model_eng_j": 0.009781638491100001,
+      "switch_time_total_s": 1.5731453680000005,
+      "switch_energy_total_j": 1.3412675645184078,
+      "radma_improvement_pct": 5.15616972723934
+    },
+    "High_Efficiency": {
+      "cum_correct_infs": 474134.8998244721,
+      "processed_infs": 1076703.9074710761,
+      "demand_served_frac": 0.9197666050032529,
+      "dropped_infs": {
+        "recharge_or_no_budget": 0.0,
+        "time_limit": 93878.33033187501,
+        "energy_limit": 0.0,
+        "switching": 45.073097553324146
+      },
+      "time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "active_time_limited_s": 4156.0,
+      "active_energy_limited_s": 0.0,
+      "min_soc_frac": 0.45114251081677736,
+      "min_battery_wh": 0.6767137662251661,
+      "final_soc_frac": 0.8104059792045729,
+      "time_below_disable_s": 0.0,
+      "t_first_below_disable_s": null,
+      "t_first_recharge_lock_s": null,
+      "model": "Grid A0.5 D02",
+      "model_acc": 0.440357740447,
+      "model_lat_s": 0.010556927379099999,
+      "model_eng_j": 0.0083219699354,
+      "switch_time_total_s": 0.8974168439999994,
+      "switch_energy_total_j": 0.7875644910943904,
+      "radma_improvement_pct": 13.434220348857027
+    },
+    "Fastest": {
+      "cum_correct_infs": 376841.90959669434,
+      "processed_infs": 1102434.580965805,
+      "demand_served_frac": 0.9417468486342809,
+      "dropped_infs": {
+        "recharge_or_no_budget": 0.0,
+        "time_limit": 68171.53047455824,
+        "energy_limit": 0.0,
+        "switching": 21.199460193394394
+      },
+      "time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "active_time_limited_s": 3606.0,
+      "active_energy_limited_s": 0.0,
+      "min_soc_frac": 0.451188305511241,
+      "min_battery_wh": 0.6767824582668616,
+      "final_soc_frac": 0.8164279252739821,
+      "time_below_disable_s": 0.0,
+      "t_first_below_disable_s": null,
+      "t_first_recharge_lock_s": null,
+      "model": "Grid A0.25 D02",
+      "model_acc": 0.341827003709,
+      "model_lat_s": 0.0098668323911,
+      "model_eng_j": 0.0079753382215,
+      "switch_time_total_s": 0.4220866480000005,
+      "switch_energy_total_j": 0.3516587512415863,
+      "radma_improvement_pct": 42.72065110627548
+    },
+    "Cheapest": {
+      "cum_correct_infs": 376841.90959669434,
+      "processed_infs": 1102434.580965805,
+      "demand_served_frac": 0.9417468486342809,
+      "dropped_infs": {
+        "recharge_or_no_budget": 0.0,
+        "time_limit": 68171.53047455824,
+        "energy_limit": 0.0,
+        "switching": 21.199460193394394
+      },
+      "time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "active_time_limited_s": 3606.0,
+      "active_energy_limited_s": 0.0,
+      "min_soc_frac": 0.451188305511241,
+      "min_battery_wh": 0.6767824582668616,
+      "final_soc_frac": 0.8164279252739821,
+      "time_below_disable_s": 0.0,
+      "t_first_below_disable_s": null,
+      "t_first_recharge_lock_s": null,
+      "model": "Grid A0.25 D02",
+      "model_acc": 0.341827003709,
+      "model_lat_s": 0.0098668323911,
+      "model_eng_j": 0.0079753382215,
+      "switch_time_total_s": 0.4220866480000005,
+      "switch_energy_total_j": 0.3516587512415863,
+      "radma_improvement_pct": 42.72065110627548
+    }
+  }
+}
