@@ -1,10 +1,12 @@
 import sys
 from pathlib import Path
 
+# src/scripts, so utils.path_utils resolves the repo root regardless of the working directory
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 try:
-    from libs.coral_tpu_characterization.src.scripts.utils.path_utils import get_repo_root
+    from utils.path_utils import get_repo_root
     ROOT_DIR = get_repo_root()
-except ImportError:
+except (ImportError, FileNotFoundError):
     ROOT_DIR = Path(".").resolve()
 
 from selection_case_studies import ContinuousSatSim

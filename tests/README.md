@@ -17,3 +17,22 @@ cmake -B build -S .
 cmake --build build
 ctest --test-dir build
 ```
+
+## Host harness (no GoogleTest)
+
+[`host_harness/frame_budget_harness.cc`](host_harness/frame_budget_harness.cc) compiles the scheduler with the
+system `g++` alone and replays a simulator-exported `*_frame_budgets.csv` (stdin) through
+`RadmaScheduler::SelectOptimalModel` with the firmware's `kAvailableModels` table, printing the selected model and
+inference count per frame:
+
+```bash
+g++ -std=c++17 -O2 -I ../src/libs host_harness/frame_budget_harness.cc ../src/libs/radma_scheduler.cc \
+    -o build_test/frame_budget_harness
+build_test/frame_budget_harness < ../results/case_studies/sso/SSO_01_Baseline_frame_budgets.csv
+```
+
+[`../src/scripts/dynamic_selection_sims/firmware_compare.py`](../src/scripts/dynamic_selection_sims/firmware_compare.py)
+builds it automatically and compares the result with the Python selection rule.
+
+Note: `test_scheduler.cc` currently does not compile — the `test_models[3]` initializer is missing a comma after
+the third entry and lists 11 entries for a 3-element array.

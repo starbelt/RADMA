@@ -56,19 +56,42 @@ This document describes the scripts contained in `src/scripts` and its subfolder
 
 ### `dynamic_selection_sims/selection_case_studies.py`
 
-- Purpose: Core continuous-time satellite simulation engine used by all per-orbit case studies. Implements `ContinuousSatSim`, whose control policy, energy budgeting, and workload model are described in detail in [`continuous_dynamic.md`](dynamic_selection_sims/continuous_dynamic.md).
-- Behavior: Loads STK orbit/lighting data (via `stk_utils.load_orbit_data`), loads the compiled model performance map (`data/compiled_characterization.json`), and time-steps through an orbit computing per-frame imaging demand, a predictive energy budget (targeting a full battery at eclipse entry and a safe floor at eclipse exit), and a greedy model choice that maximizes `(inferences possible) × accuracy` within that budget. Also runs a naive hysteresis baseline and a static (single fixed model) baseline for comparison, and produces plots/CSVs per case study via `run_case_study(...)`.
-- Inputs: STK CSV directory (`data/stk`), compiled characterization JSON, per-orbit configuration (battery capacity, solar generation, baseload, thresholds — see `get_sso_config()` / `get_heo_config()`), and optional `events` (transient demand/power perturbations, e.g. a data-collection burst).
-- Outputs: Per case study, writes plots and CSVs under `results/case_studies/<orbit>/` (cumulative yield, delivered yield, energy margin, throughput margin, orbit dynamics, frame budgets CSV) and prints a summary to stdout.
-- Notes: Not meant to be run directly — invoked by the per-orbit case study scripts below.
+- Purpose: Core continuous-time satellite simulation engine used by all per-orbit case studies. Implements `ContinuousSatSim`, whose control policy, energy budgeting, workload model, and model-switching cost model are described in detail in [`continuous_dynamic.md`](dynamic_selection_sims/continuous_dynamic.md).
+- Behavior: Loads STK orbit/lighting data (via `stk_utils.load_orbit_data`), loads the compiled model performance map (`data/compiled_characterization.json`), and steps through the orbit in 1 s epochs computing imaging demand, a predictive energy budget (surplus over the horizon to the end of the next/current eclipse, with a spillway near full charge and a hard cap at the disable threshold), and a greedy model choice that maximizes `(inferences possible) × accuracy` within that budget. Optionally charges per-model switching (load) time/energy and applies a switching-aware policy (`switch_policy`: `greedy` | `breakeven` | `hysteresis`). Runs six static single-model baselines in parallel for comparison and produces plots/CSVs and a machine-readable summary per case study via `run_case_study(...)`.
+- Inputs: STK CSV directory (`data/stk`), compiled characterization JSON, per-orbit configuration (see `get_eleo_config()` / `get_sso_config()` / `get_heo_config()`), optional `events` (transient demand/power/solar-scale perturbations), and an optional switching-cost table (`switching_costs.load_switching_costs`).
+- Outputs: Per case study, plots and the frame budgets CSV in the sim's `output_dir`, a stdout report, and (when `summary_path` is given) a `summary.json` with headline metrics for RADMA and every baseline (written by `write_summary_json`).
+- Notes: Usually invoked through `run_sim.py`; the `__main__` block runs a set of legacy SSO perturbation cases.
+
+### `dynamic_selection_sims/run_sim.py`
+
+- Purpose: Single CLI entry point for every case study and the model-switching study.
+- Behavior: `run` executes one case study for `--orbit eLEO|SSO|HEO` with optional `--num-orbits`, `--set KEY=VALUE` config overrides, `--events` (inline JSON or file), `--switching off|measured`, `--policy greedy|breakeven|hysteresis`, and switching-cost sensitivity knobs (`--switch-mult`, `--switch-add-s`, `--switch-add-j`, `--no-initial-load-charge`). `suite` runs (a) the original rule with no switching cost, a zero-cost consistency check, and (b) greedy / (c) break-even [/ (h) hysteresis] with measured switching cost over a multiplier sweep (`--mults`, default 1 2 5), then writes a suite JSON and a comparison figure. `figures` regenerates the paper figures (`EVAL_eLEO_case.pdf`, `EVAL_SSO_case.pdf`, `MOTIVATION_variable.pdf`) into `results/plots/paper_figures/`. `--window periods|perigee_passes` selects the simulated window (default: exactly `--num-orbits` nodal periods from the first full sunlight) and `--legacy-model` restores the pre-journal workload/baseline model. Outputs are deterministic (`SOURCE_DATE_EPOCH` pins PDF metadata).
+- Inputs: As `selection_case_studies.py`, plus `model_switching_results.json` and `data/models/coral_target/*.tflite` (sizes for the linear-fit fallback).
+- Outputs: `results/case_studies/<orbit>/runs/<case>/` (`run`) or `results/case_studies/<orbit>/switching_suite/` (`suite`), or under `--out-dir`. Each run directory has `summary.json` + figures + frame budgets CSV (+ per-epoch CSV with `--save-timeseries`); suites add `<orbit>_switching_suite.json` and `<orbit>_switching_comparison.pdf`.
+- Notes: See [`dynamic_selection_sims/README.md`](dynamic_selection_sims/README.md) for the venv setup, example commands, and the `summary.json` schema. Needs only numpy, pandas, matplotlib.
+
+### `dynamic_selection_sims/switching_costs.py`
+
+- Purpose: Per-model switching cost table for the simulator.
+- Behavior: `load_switching_costs()` maps `Grid A<alpha> D<depth>` model names to the measured `switching_time_s` / `energy_J` in `model_switching_results.json`, falling back to the linear fit `s = 0.325 s/MB * m + 0.001 s`, `sigma = 0.275 J/MB * m + 0.010 J` on the compiled `.tflite` size, and applies `multiplier * x + add` for sensitivity analysis of the unmeasured TPU parameter-transfer component.
+- Inputs: `model_switching_results.json`, model names, compiled model directory.
+- Outputs: `{model: {'s', 'sigma', 's_meas', 'sigma_meas', 'size_mb', 'source'}}`.
+
+### `dynamic_selection_sims/firmware_compare.py`
+
+- Purpose: Firmware-vs-simulator agreement check without the ARM toolchain.
+- Behavior: Compiles `tests/host_harness/frame_budget_harness.cc` with `src/libs/radma_scheduler.cc` using the system `g++`, replays simulator-exported `*_frame_budgets.csv` files through `RadmaScheduler::SelectOptimalModel`, and compares each frame's choice with the Python rule on the same 8-model `kAvailableModels` table — both as-is (continuous `n`, `N = ceil(R/D)^2 = 361`) and with the firmware's discretization (`floor(n)`, `N = kNumTiles = 334`).
+- Inputs: One or more frame-budget CSVs.
+- Outputs: Agreement counts on stdout and optionally a JSON report (`--json-out`).
+- Notes: Standard library only.
 
 ### `dynamic_selection_sims/eLEO_Cases.py`, `SSO_Cases.py`, `HEO_Cases.py`
 
-- Purpose: Entry-point scripts that configure and run `ContinuousSatSim` case studies for the equatorial-LEO, sun-synchronous, and highly-elliptical orbit regimes respectively.
-- Behavior: Each constructs a `ContinuousSatSim` for its orbit (`sat_prefix='eLEO' | 'SSO' | 'HEO'`), applies that orbit's baseline config, and calls `run_case_study(...)` one or more times — including some orbit-specific perturbation scenarios (e.g. a perigee data-collection burst or a power-starved perigee pass for HEO) that are commented out by default.
+- Purpose: Legacy entry-point scripts that configure and run `ContinuousSatSim` case studies for the elliptical-LEO (200 x 600 km), sun-synchronous, and highly-elliptical orbit regimes respectively.
+- Behavior: Each constructs a `ContinuousSatSim` for its orbit (`sat_prefix='eLEO' | 'SSO' | 'HEO'`), applies that orbit's baseline config, and calls `run_case_study(...)` one or more times — including some orbit-specific perturbation scenarios (e.g. a perigee data-collection burst or a power-starved perigee pass for HEO), some of which are commented out.
 - Inputs: `data/compiled_characterization.json`, `data/stk`.
-- Outputs: `results/case_studies/eleo/`, `results/case_studies/sso/`, and `results/case_studies/heo/` respectively (the `heo` output directory does not exist yet under `results/case_studies` — it is created on first run).
-- Notes: Run directly, e.g. `python SSO_Cases.py`, from within `dynamic_selection_sims/`. Each script's `try/except` fallback to resolve `ROOT_DIR` references an old package path (`libs.coral_tpu_characterization...`) that no longer exists in this repository; the `except ImportError` branch (resolve relative to the current working directory) is what actually runs today.
+- Outputs: `results/case_studies/eleo/`, `results/case_studies/sso/`, and `results/case_studies/heo/` respectively (the `heo` output directory is created on first run).
+- Notes: Run directly, e.g. `python SSO_Cases.py`, from any directory: `ROOT_DIR` is resolved with `utils/path_utils.get_repo_root()`. (Previously the scripts fell back to the current working directory, so the documented invocation from inside `dynamic_selection_sims/` failed with `model json not found`.) Equivalent `run_sim.py` commands are `run_sim.py run --orbit eLEO|SSO|HEO`.
 
 ### `dynamic_selection_sims/stk_utils.py`
 
@@ -80,7 +103,7 @@ This document describes the scripts contained in `src/scripts` and its subfolder
 ### `dynamic_selection_sims/plotting_utils.py`
 
 - Purpose: Shared plotting helpers for the case study outputs produced by `selection_case_studies.py`.
-- Behavior: Sets a consistent small-multiples plot style (`set_plot_style()`), assigns consistent per-model colors from a perceptually-uniform colormap while keeping non-compute states (idle/recharge/blind/blocked) a fixed gray (`_get_model_colors()`), and provides the figure-generating functions `run_case_study()` calls for each plot type (cumulative yield, delivered yield, energy margin, throughput margin, orbit dynamics, static-vs-dynamic comparison).
+- Behavior: Sets a consistent small-multiples plot style (`set_plot_style()`), assigns consistent per-model colors from a perceptually-uniform colormap while keeping non-compute states (idle/recharge/blind/blocked/switching) a fixed gray (`_get_model_colors()`), and provides the figure-generating functions `run_case_study()` calls for each plot type (cumulative yield, delivered yield, energy margin, throughput margin, orbit dynamics, static-vs-dynamic comparison), plus `plot_switching_comparison()` for the switching suite.
 - Inputs: The per-step decision DataFrame produced by a `ContinuousSatSim` run.
 - Outputs: PNG/PDF figures saved to the case study's output directory.
 

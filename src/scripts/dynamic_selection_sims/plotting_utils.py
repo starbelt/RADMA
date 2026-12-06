@@ -8,6 +8,11 @@ from pathlib import Path
 def set_plot_style():
     plt.rcdefaults()  # reset any cached state before applying overrides
     plt.rcParams.update({
+        # serif text for LaTeX papers; the per-plot serif updates that precede set_plot_style() calls were
+        # being reset by rcdefaults() above, so the family is set here
+        'font.family': 'serif',
+        'font.serif': ['Times New Roman', 'Times', 'DejaVu Serif'],
+        'mathtext.fontset': 'stix',
         'font.size': 7,
         'axes.titlesize': 9,
         'axes.labelsize': 7,
@@ -21,7 +26,7 @@ def set_plot_style():
 
 def _get_model_colors(model_names):
     # defines states that shouldn't get a magma color
-    non_compute = ['idle', 'recharge', 'blind', 'blocked', 'Idle', 'RECHARGE', 'Blind', 'BLOCKED']
+    non_compute = ['idle', 'recharge', 'blind', 'blocked', 'switching', 'Idle', 'RECHARGE', 'Blind', 'BLOCKED']
     
     # assigns consistent colors to models using magma
     unique_models = [m for m in dict.fromkeys(model_names) if m not in non_compute]
@@ -51,7 +56,7 @@ def _plot_segmented_line(ax, t, y, categories, color_dict, ylabel="cumulative yi
     start_idx = 0
     seen_labels = set()
     handles, labels = [], []
-    non_compute = ['idle', 'recharge', 'blind', 'blocked', 'Idle', 'RECHARGE', 'Blind', 'BLOCKED']
+    non_compute = ['idle', 'recharge', 'blind', 'blocked', 'switching', 'Idle', 'RECHARGE', 'Blind', 'BLOCKED']
     
     for i in range(1, len(categories)):
         if categories[i] != categories[i-1] or i == len(categories) - 1:
@@ -110,7 +115,7 @@ def plot_energy(logs, naive_states, case_name, cfg, output_dir,
         'True_Naive': 'tab:gray',
         'High_Accuracy': 'tab:blue', 
         'High_Throughput': 'tab:green',
-        'High_Efficiency': 'tab:yellow',
+        'High_Efficiency': 'tab:olive',
         'Cheapest': 'tab:purple',
         'Fastest': 'tab:red'
     }
@@ -259,7 +264,7 @@ def plot_energy_margin(logs, naive_states, case_name, output_dir,
         'True_Naive': 'tab:gray',
         'High_Accuracy': 'tab:blue',
         'High_Throughput': 'tab:green',
-        'High_Efficiency': 'tab:yellow',
+        'High_Efficiency': 'tab:olive',
         'Cheapest': 'tab:purple',
         'Fastest': 'tab:red'
     }
@@ -398,7 +403,7 @@ def plot_inference_margin(logs, naive_states, case_name, output_dir,
         'True_Naive': 'tab:gray',
         'High_Accuracy': 'tab:blue',
         'High_Throughput': 'tab:green',
-        'High_Efficiency': 'tab:yellow',
+        'High_Efficiency': 'tab:olive',
         'Cheapest': 'tab:purple',
         'Fastest': 'tab:red'
     }
@@ -522,7 +527,7 @@ def plot_mission(logs, naive_states, case_name, cfg, output_dir,
         'True_Naive': 'tab:gray',
         'High_Accuracy': 'tab:blue', 
         'High_Throughput': 'tab:green',
-        'High_Efficiency': 'tab:yellow',
+        'High_Efficiency': 'tab:olive',
         'Cheapest': 'tab:purple',
         'Fastest': 'tab:red'
     }
@@ -672,7 +677,7 @@ def plot_delivered_yield(logs, naive_states, case_name, output_dir,
         'True_Naive': 'tab:gray',
         'High_Accuracy': 'tab:blue',
         'High_Throughput': 'tab:green',
-        'High_Efficiency': 'tab:yellow',
+        'High_Efficiency': 'tab:olive',
         'Cheapest': 'tab:purple',
         'Fastest': 'tab:red'
     }
@@ -837,7 +842,7 @@ def plot_cumulative_yield(logs, naive_states, case_name, output_dir,
         'True_Naive': 'tab:gray',
         'High_Accuracy': 'tab:blue',
         'High_Throughput': 'tab:green',
-        'High_Efficiency': 'tab:yellow',
+        'High_Efficiency': 'tab:olive',
         'Cheapest': 'tab:purple',
         'Fastest': 'tab:red'
     }
@@ -1114,7 +1119,7 @@ def plot_single(logs, case_name, output_dir):
     plt.savefig(save_path, format='pdf', bbox_inches='tight')
     plt.close()
 
-def plot_static_failure_motivation(logs, naive_states, case_name, cfg, output_dir):
+def plot_static_failure_motivation(logs, naive_states, case_name, cfg, output_dir, failure_time_s=None):
     """
     Isolates and plots the failure mode of a static, high-accuracy model deployment 
     during power constraints. Uses Hokie colors. Formatted for paper layout.
@@ -1174,11 +1179,12 @@ def plot_static_failure_motivation(logs, naive_states, case_name, cfg, output_di
     ax2.axhline(lock_limit, color='#51c29b', linestyle=':', linewidth=1.0, label='Lockout Threshold')
     ax2.axhline(resume_limit, color='#cd1d5b', linestyle='--', linewidth=1.0, label='Resume Threshold')
     
-    failure_idx = np.where(battery < lock_limit)[0]
-    if len(failure_idx) > 0:
+    # mark a power-degradation event only when one was actually injected (previously drawn at a
+    # hard-coded t = 10000 s whenever the battery crossed the lockout threshold)
+    if failure_time_s is not None:
         # Plotted on both panes for visual continuity, but NO labels so they don't enter the legends
-        ax1.axvline(x=10000, color=COLOR_LINES, linestyle='-.', linewidth=1.0)
-        ax2.axvline(x=10000, color=COLOR_LINES, linestyle='-.', linewidth=1.0)
+        ax1.axvline(x=failure_time_s, color=COLOR_LINES, linestyle='-.', linewidth=1.0)
+        ax2.axvline(x=failure_time_s, color=COLOR_LINES, linestyle='-.', linewidth=1.0)
     
     ax2.fill_between(t_plot, 0, 1, where=(lit > 0.5), transform=ax2.get_xaxis_transform(), 
                     color='gold', alpha=0.15, label='Sunlight')
@@ -1203,3 +1209,295 @@ def plot_static_failure_motivation(logs, naive_states, case_name, cfg, output_di
     save_path = output_dir / f"{case_name}_static_failure_motivation.pdf"
     plt.savefig(save_path, format='pdf', bbox_inches='tight')
     plt.close()
+
+def plot_switching_comparison(series, sweep, ref_total, case_name, output_dir, bar_colors=None):
+    """
+    Effect of model-switching cost on RADMA. Top: cumulative correct inferences vs mission time for
+    each variant in `series` ([{'label', 't', 'cum', 'color', 'linestyle'}]). Bottom: final yield of
+    each switching policy, as a percentage of the cost-free run (`ref_total`), across the switching
+    cost multipliers in `sweep` ({policy_label: {multiplier: (final_total, n_loads)}}); bars are annotated
+    with the number of model loads. `bar_colors` optionally maps policy_label -> color.
+    """
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from pathlib import Path
+
+    # Enforce global serif font layout for native LaTeX integration
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+        "mathtext.fontset": "stix"
+    })
+
+    set_plot_style()
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.5, 5.0), gridspec_kw={'hspace': 0.45, 'height_ratios': [3, 2]})
+
+    # --- Top Pane: cumulative yield ---
+    for s in series:
+        ax1.plot(np.asarray(s['t']), np.asarray(s['cum']), color=s['color'], linestyle=s.get('linestyle', '-'),
+                 linewidth=1.5, alpha=s.get('alpha', 1.0), label=s['label'])
+
+    ax1.set_xlabel('Mission Time (s)', fontsize=10)
+    ax1.set_ylabel('Cumulative Correct Inferences', fontsize=10)
+    ax1.tick_params(axis='both', labelsize=8)
+    ax1.ticklabel_format(style='sci', axis='y', scilimits=(0, 0))
+    ax1.yaxis.get_offset_text().set_fontsize(8)
+    ax1.grid(False)
+    ax1.spines['top'].set_visible(False)
+    ax1.spines['right'].set_visible(False)
+    ax1.legend(loc='upper left', frameon=False, fontsize=7)
+
+    # --- Bottom Pane: switching-cost multiplier sweep ---
+    policies = list(sweep.keys())
+    mults = sorted({m for p in policies for m in sweep[p].keys()})
+    x = np.arange(len(mults))
+    width = 0.8 / max(1, len(policies))
+    default_colors = ['#861F41', '#E5751F', '#75787b', '#51c29b']
+    bar_colors = bar_colors or {}
+
+    for k, p in enumerate(policies):
+        vals = [sweep[p].get(m, (np.nan, 0))[0] / ref_total * 100.0 for m in mults]
+        loads = [sweep[p].get(m, (np.nan, 0))[1] for m in mults]
+        bars = ax2.bar(x + (k - (len(policies) - 1) / 2) * width, vals, width, color=bar_colors.get(p, default_colors[k % len(default_colors)]),
+                       label=p)
+        for b, n in zip(bars, loads):
+            ax2.annotate(f"{n}", (b.get_x() + b.get_width() / 2, b.get_height()), ha='center', va='bottom',
+                         fontsize=6, xytext=(0, 1), textcoords='offset points')
+
+    ax2.axhline(100.0, color='black', linestyle=':', linewidth=1.0)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([f"{m:g}x" for m in mults])
+    ax2.set_xlabel('Switching Cost Multiplier', fontsize=10)
+    ax2.set_ylabel('Yield vs. No-Cost (%)', fontsize=10)
+    ax2.tick_params(axis='both', labelsize=8)
+    finite = [sweep[p][m][0] / ref_total * 100.0 for p in policies for m in sweep[p]]
+    if finite:
+        lo = min(finite)
+        ax2.set_ylim(max(0.0, lo - (100.0 - lo) * 0.5 - 1.0), 100.0 + max(1.0, (100.0 - lo) * 0.25))
+    ax2.grid(False)
+    ax2.spines['top'].set_visible(False)
+    ax2.spines['right'].set_visible(False)
+    ax2.legend(loc='upper center', bbox_to_anchor=(0.5, -0.32), ncol=2, frameon=False, fontsize=8,
+               title='bar labels: model loads', title_fontsize=7)
+
+    plt.tight_layout()
+
+    save_path = Path(output_dir) / f"{case_name}_switching_comparison.pdf"
+    plt.savefig(save_path, format='pdf', bbox_inches='tight')
+    plt.close()
+    return save_path
+
+
+def _model_label(name):
+    # 'Grid A1.25 D06' -> 'α=1.25 D=6'
+    import re
+    m = re.match(r"Grid A([\d.]+) D(\d+)", str(name))
+    return f"α={float(m.group(1)):.2f} D={int(m.group(2))}" if m else str(name)
+
+
+def _one_orbit_slice(t, alt):
+    # one full revolution between mean-altitude crossings (same phase), as in plot_single()
+    alt_centered = alt - np.mean(alt)
+    crossings = np.where(np.diff(np.sign(alt_centered)))[0]
+    if len(crossings) >= 3:
+        return crossings[0], crossings[2]
+    return 0, len(t) - 1
+
+
+def plot_motivation_variable(orbit_logs, static_battery_wh, static_logs, cfg, output_dir,
+                             filename="MOTIVATION_variable.pdf", static_label=None):
+    """
+    Two-pane motivation figure. Top: one revolution of altitude and ground-track speed (orbit_logs,
+    typically eLEO). Bottom: battery trace of a static single-model deployment (static_battery_wh, sampled
+    on static_logs['time_rel'], with static_logs['is_lit'] for sunlight shading) against the
+    disable / enable thresholds of cfg. Nominal trace: no degradation marker.
+    """
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from pathlib import Path
+
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+        "mathtext.fontset": "stix"
+    })
+    set_plot_style()
+
+    COLOR_ORBIT = '#861F41'  # Hokie maroon
+    COLOR_SPEED = '#E5751F'  # Hokie orange
+
+    fig, (ax1, ax3) = plt.subplots(2, 1, figsize=(3.5, 4.6), gridspec_kw={'hspace': 0.95, 'height_ratios': [1, 1]})
+
+    # --- Top: one orbit of altitude & ground-track speed ---
+    t = np.array(orbit_logs['time_rel'])
+    alt = np.array(orbit_logs['alt_km'])
+    spd = np.array(orbit_logs['speed_km_s'])
+    i0, i1 = _one_orbit_slice(t, alt)
+    ts = t[i0:i1] - t[i0]
+
+    line1, = ax1.plot(ts, alt[i0:i1], color=COLOR_ORBIT, linewidth=1.5, label='Altitude')
+    ax1.set_ylabel('Orbital Altitude (km)', color=COLOR_ORBIT, fontsize=9)
+    ax1.tick_params(axis='y', labelcolor=COLOR_ORBIT, labelsize=8)
+    ax1.tick_params(axis='x', labelsize=8)
+    ax1.set_xlabel('One Orbit Revolution (s)', fontsize=9)
+    ax1.set_title('Variable Processing Deadline', fontsize=10, fontweight='normal')
+    ax2 = ax1.twinx()
+    line2, = ax2.plot(ts, spd[i0:i1], color=COLOR_SPEED, linewidth=1.5, linestyle='--', label='Ground-track speed')
+    # single-line label: the two-line version could be clipped to "Ground-track" when scaled
+    ax2.set_ylabel('Ground-track speed (km/s)', color=COLOR_SPEED, fontsize=8.5)
+    ax2.tick_params(axis='y', labelcolor=COLOR_SPEED, labelsize=8)
+    for ax in (ax1, ax2):
+        ax.grid(False)
+        ax.spines['top'].set_visible(False)
+    ax1.legend([line1, line2], [line1.get_label(), line2.get_label()], loc='upper center',
+               bbox_to_anchor=(0.5, -0.38), ncol=2, frameon=False, fontsize=8)
+
+    # --- Bottom: static deployment battery ---
+    tb = np.array(static_logs['time_rel'])
+    batt = np.array(static_battery_wh)
+    lit = np.array(static_logs['is_lit'])
+    lock_limit = cfg['battery_capacity_wh'] * cfg['compute_disable_pct']
+    resume_limit = cfg['battery_capacity_wh'] * cfg['compute_enable_pct']
+
+    h_b, = ax3.plot(tb, batt, color=COLOR_ORBIT, linewidth=1.5,
+                    label='Battery Charge' if static_label is None else f'Battery ({static_label})')
+    h_d = ax3.axhline(lock_limit, color='#51c29b', linestyle=':', linewidth=1.0, label='Disable Threshold')
+    h_e = ax3.axhline(resume_limit, color='#cd1d5b', linestyle='--', linewidth=1.0, label='Enable Threshold')
+    # darker fill plus hatching so the sunlit spans survive grayscale printing
+    h_s = ax3.fill_between(tb, 0, 1, where=(lit > 0.5), transform=ax3.get_xaxis_transform(),
+                           facecolor='#F2C14E', alpha=0.5, hatch='///', edgecolor='#9A7000',
+                           linewidth=0.0, label='Sunlight')
+    ax3.set_title('Dynamic Energy Constraints', fontsize=10, fontweight='normal')
+    ax3.xaxis.set_major_locator(plt.MultipleLocator(5000))
+    ax3.set_xlabel('Mission Time (s)', fontsize=9)
+    ax3.set_ylabel('Battery (Wh)', fontsize=9)
+    ax3.tick_params(axis='both', labelsize=8)
+    ax3.grid(False)
+    ax3.spines['top'].set_visible(False)
+    ax3.spines['right'].set_visible(False)
+    ax3.legend([h_b, h_d, h_e, h_s], [h.get_label() for h in (h_b, h_d, h_e, h_s)], loc='upper center',
+               bbox_to_anchor=(0.5, -0.32), ncol=2, frameon=False, fontsize=8)
+
+    save_path = Path(output_dir) / filename
+    plt.savefig(save_path, format='pdf', bbox_inches='tight')
+    plt.close()
+    return save_path
+
+
+def plot_case_eval(logs, naive_states, title, output_dir, filename, baselines, xlim=None, annotate=None,
+                   ylabel='Correct Inferences /\nEpoch', demand_label='Inference\nDemand',
+                   sel_title='RADMA Selections', spread_colors=False):
+    """
+    Paper-style case-study figure: correct inferences per epoch for RADMA (colored by selected model),
+    the static baselines in `baselines` ([(naive_state_key, label, color[, linestyle])]), and the demand envelope.
+    annotate: 'apsides' (mark lowest/highest demand: apoapsis/periapsis) or 'eclipse' (mark eclipse entry
+    and the first static-baseline disable / re-enable inside the window), or None.
+    spread_colors: re-space the magma colors over only the models RADMA selects inside the plotted window,
+    so neighbouring selections (e.g. alpha=1.00 D=2 vs D=4) are easier to tell apart.
+    """
+    import re
+    import numpy as np
+    import matplotlib.pyplot as plt
+    from pathlib import Path
+
+    plt.rcParams.update({
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "Times", "DejaVu Serif"],
+        "mathtext.fontset": "stix"
+    })
+    set_plot_style()
+
+    t = np.array(logs['time_rel'])
+    demand = np.array(logs['demand_infs'])
+    lo, hi = xlim if xlim else (t[0], t[-1])
+    win = (t >= lo) & (t <= hi)
+
+    fig, ax = plt.subplots(figsize=(3.5, 3.0))
+    ax.fill_between(t, 0, demand, color='tab:gray', alpha=0.10)
+    h_dem, = ax.plot(t, demand, color='tab:gray', linestyle=':', linewidth=1.5, label=demand_label)
+
+    base_handles = []
+    for key, label, color, *rest in baselines:
+        if key not in naive_states:
+            continue
+        cum = np.array(naive_states[key]['logs_cum_correct'])
+        step = np.concatenate(([cum[0]], np.diff(cum)))
+        # drawn above RADMA (zorder 3) so a dashed baseline stays visible where RADMA runs the same model
+        h, = ax.plot(t, step, color=color, linewidth=1.5, label=label, linestyle=rest[0] if rest else '-',
+                     zorder=3 if rest else None)
+        base_handles.append(h)
+
+    throughput = np.array(logs['throughput_infs'])
+    accuracy = np.nan_to_num(np.array(logs['avg_accuracy']), nan=0.0)
+    labels = [_model_label(m) for m in logs['model_name']]
+    color_dict = _get_model_colors(logs['model_name'])
+    color_dict.update({_model_label(k): v for k, v in list(color_dict.items())})
+    # models that actually appear inside the plotted window
+    shown = set(np.array(labels)[win & (throughput > 0)])
+    if spread_colors:
+        shown_sorted = sorted((l for l in shown if l.startswith('α=')), key=lambda l: [float(x) for x in re.findall(r'[\d.]+', l)])
+        for l, v in zip(shown_sorted, np.linspace(0.12, 0.88, len(shown_sorted)) if len(shown_sorted) > 1 else [0.5]):
+            color_dict[l] = plt.get_cmap('magma')(v)
+    handles_dyn, labels_dyn = _plot_segmented_line(ax, t, throughput * accuracy, labels, color_dict,
+                                                   ylabel=ylabel)
+    sel = [(h, l) for h, l in zip(handles_dyn, labels_dyn) if l in shown]
+
+    ymax = float(np.max(demand[win])) if win.any() else float(np.max(demand))
+    if annotate == 'apsides' and win.any():
+        idx = np.where(win)[0]
+        k_lo = idx[np.argmin(demand[idx])]
+        k_hi = idx[np.argmax(demand[idx])]
+        ax.annotate('Apoapsis\n(Low Demand)', xy=(t[k_lo], demand[k_lo]), xytext=(t[k_lo], demand[k_lo] + 0.35 * ymax),
+                    ha='center', fontsize=8, arrowprops=dict(arrowstyle='->', color='black', lw=1.0))
+        ax.annotate('Periapsis\n(High Demand)', xy=(t[k_hi], demand[k_hi]), xytext=(t[k_hi] + 0.12 * (hi - lo), demand[k_hi] * 0.92),
+                    ha='left', fontsize=8, arrowprops=dict(arrowstyle='->', color='black', lw=1.0))
+    elif annotate == 'eclipse':
+        lit = np.array(logs['is_lit']) > 0.5
+        ent = np.where(lit[:-1] & ~lit[1:] & win[1:])[0]
+        if len(ent):
+            te = t[ent[0] + 1]
+            ax.axvline(te, color='dimgray', linestyle='--', linewidth=1.0)
+            ax.text(te + 0.02 * (hi - lo), 0.97 * ymax, 'Satellite\nEnters\nEclipse', fontsize=8, va='top',
+                    bbox=dict(boxstyle='square', fc='lightgray', ec='dimgray', alpha=0.9))
+        for key, label, color, *_ in baselines:
+            if key not in naive_states:
+                continue
+            cum = np.array(naive_states[key]['logs_cum_correct'])
+            step = np.concatenate(([cum[0]], np.diff(cum)))
+            on = step > 0
+            offs = np.where(on[:-1] & ~on[1:] & win[1:])[0]
+            if len(offs):
+                k = offs[0]
+                ax.annotate('Static model\nhits disable\nthreshold', xy=(t[k], step[k]), xytext=(t[k] - 0.42 * (hi - lo), 0.12 * ymax),
+                            fontsize=7, color=color, arrowprops=dict(arrowstyle='->', color=color, lw=1.0),
+                            bbox=dict(boxstyle='square', fc='white', ec=color, alpha=0.9))
+                back = np.where(~on[k + 1:-1] & on[k + 2:] & win[k + 2:])[0]
+                if len(back):
+                    kb = k + 2 + back[0]
+                    ax.annotate('Re-enabled at\nenable threshold', xy=(t[kb], step[kb]), xytext=(t[kb] - 0.35 * (hi - lo), 0.55 * ymax),
+                                fontsize=7, color=color, arrowprops=dict(arrowstyle='->', color=color, lw=1.0),
+                                bbox=dict(boxstyle='square', fc='white', ec=color, alpha=0.9))
+            break
+
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(0, ymax * 1.08)
+    ax.set_xlabel('Mission Time (s)', fontsize=10)
+    ax.set_ylabel(ylabel, fontsize=10)
+    ax.tick_params(axis='both', labelsize=8)
+    ax.set_title(title, fontsize=10, fontweight='normal')
+    ax.grid(False)
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+
+    leg1 = ax.legend([h for h, _ in sel], [l for _, l in sel], title=sel_title, loc='upper left',
+                     bbox_to_anchor=(-0.05, -0.2), ncol=1 if len(sel) <= 4 else 2, frameon=True,
+                     facecolor='#ececec', edgecolor='black', fontsize=7, title_fontsize=8)
+    ax.add_artist(leg1)
+    ax.legend([h_dem] + base_handles, [h_dem.get_label()] + [h.get_label() for h in base_handles],
+              loc='upper left', bbox_to_anchor=(0.86 if len(sel) > 4 else 0.62, -0.2), frameon=False, fontsize=7)
+
+    save_path = Path(output_dir) / filename
+    plt.savefig(save_path, format='pdf', bbox_inches='tight')
+    plt.close()
+    return save_path
