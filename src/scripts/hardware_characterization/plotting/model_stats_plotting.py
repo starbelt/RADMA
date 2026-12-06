@@ -1417,7 +1417,8 @@ def plot_motivational_punchline(json_path: pathlib.Path, filename="motivational_
         ax.set_ylim(0, max(values) * 1.3)
         
         for j, val in enumerate(values):
-            ax.text(j, val + (max(values)*0.02), f"{int(np.floor(val))}", 
+            # round like plot_pretrained_correct_metrics_from_json (was floor, so labels differed by 1)
+            ax.text(j, val + (max(values)*0.02), f"{val:.0f}",
                     ha='center', va='bottom', fontsize=9, fontweight='bold')
 
     render_sub_plot(axes[0], time_data, "Time-Limited Scenario", "Correct Inferences\n(per Second)")
