@@ -1,0 +1,270 @@
+{
+  "eLEO": {
+    "free_switching": [
+      {
+        "policy": "RADMA (free switching)",
+        "model": "library (36)",
+        "correct_infs": 543834.310874497,
+        "demand_served_pct": 89.4935282743622,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11539982897376,
+        "radma_gain_pct": null
+      },
+      {
+        "policy": "static Grid A0.25 D02 (hysteresis)",
+        "model": "Grid A0.25 D02",
+        "correct_infs": 376849.1561446525,
+        "demand_served_pct": 94.17649581213874,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.12221177123682,
+        "radma_gain_pct": 44.310873994831965
+      },
+      {
+        "policy": "static Grid A1.25 D06 (hysteresis)",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 511681.45743006794,
+        "demand_served_pct": 79.87371412867526,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11539982897376,
+        "radma_gain_pct": 6.28376365364451
+      },
+      {
+        "policy": "static Grid A1.5 D10 (hysteresis)",
+        "model": "Grid A1.5 D10",
+        "correct_infs": 55752.13175099868,
+        "demand_served_pct": 8.549738634952359,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.114729633300335,
+        "radma_gain_pct": 875.4502541775104
+      },
+      {
+        "policy": "paced Grid A1.25 D06",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 500260.1365164263,
+        "demand_served_pct": 78.09084060768798,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11539982897376,
+        "radma_gain_pct": 8.710303135784635
+      },
+      {
+        "policy": "best static of 36 (Grid A1.5 D02)",
+        "model": "Grid A1.5 D02",
+        "correct_infs": 523807.388308528,
+        "demand_served_pct": 83.22820981634183,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11741073837301,
+        "radma_gain_pct": 3.8233371680074493
+      },
+      {
+        "policy": "best paced of 36 (Grid A1.0 D04)",
+        "model": "Grid A1.0 D04",
+        "correct_infs": 520724.6000049859,
+        "demand_served_pct": 84.27107333644213,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11831894329885,
+        "radma_gain_pct": 4.437990997408198
+      }
+    ],
+    "charged_k1": [
+      {
+        "policy": "RADMA (hysteresis, k=1)",
+        "model": "library (36)",
+        "correct_infs": 538603.0652155941,
+        "demand_served_pct": 89.13668453556545,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11375342574696,
+        "radma_gain_pct": null
+      },
+      {
+        "policy": "static Grid A0.25 D02 (hysteresis)",
+        "model": "Grid A0.25 D02",
+        "correct_infs": 376845.5328706734,
+        "demand_served_pct": 94.1755903377834,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.12052116118047,
+        "radma_gain_pct": 42.92409441945886
+      },
+      {
+        "policy": "static Grid A1.25 D06 (hysteresis)",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 511616.168984049,
+        "demand_served_pct": 79.86352257180432,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11375342574696,
+        "radma_gain_pct": 5.2748325536964265
+      },
+      {
+        "policy": "static Grid A1.5 D10 (hysteresis)",
+        "model": "Grid A1.5 D10",
+        "correct_infs": 55738.236161891815,
+        "demand_served_pct": 8.547607709168698,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.113717841850026,
+        "radma_gain_pct": 866.3080540460959
+      },
+      {
+        "policy": "paced Grid A1.25 D06",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 500189.3516154026,
+        "demand_served_pct": 78.07979105162967,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11375342574696,
+        "radma_gain_pct": 7.679834341960954
+      },
+      {
+        "policy": "best static of 36 (Grid A1.5 D02)",
+        "model": "Grid A1.5 D02",
+        "correct_infs": 523744.0786457311,
+        "demand_served_pct": 83.21815048916109,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.114582710563184,
+        "radma_gain_pct": 2.837070083595905
+      },
+      {
+        "policy": "best paced of 36 (Grid A1.0 D04)",
+        "model": "Grid A1.0 D04",
+        "correct_infs": 520687.226886179,
+        "demand_served_pct": 84.26502508591629,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.11403106642223,
+        "radma_gain_pct": 3.440806189265612
+      }
+    ],
+    "total_demand_infs": 1170627.310900539,
+    "duration_s": 16683.0
+  },
+  "SSO": {
+    "free_switching": [
+      {
+        "policy": "RADMA (free switching)",
+        "model": "library (36)",
+        "correct_infs": 326817.9596288191,
+        "demand_served_pct": 99.48510299018923,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.10724989472166,
+        "radma_gain_pct": null
+      },
+      {
+        "policy": "static Grid A0.25 D02 (hysteresis)",
+        "model": "Grid A0.25 D02",
+        "correct_infs": 219679.74849169306,
+        "demand_served_pct": 100.0,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.109274958902986,
+        "radma_gain_pct": 48.77018108074597
+      },
+      {
+        "policy": "static Grid A1.25 D06 (hysteresis)",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 258073.78132251845,
+        "demand_served_pct": 73.38090833389298,
+        "shutdown_s": 4448.0,
+        "min_soc_pct": 41.70555555555356,
+        "radma_gain_pct": 26.637412740657318
+      },
+      {
+        "policy": "static Grid A1.5 D10 (hysteresis)",
+        "model": "Grid A1.5 D10",
+        "correct_infs": 30533.15757615526,
+        "demand_served_pct": 8.528999272682062,
+        "shutdown_s": 7531.0,
+        "min_soc_pct": 38.99999999999636,
+        "radma_gain_pct": 970.37065791075
+      },
+      {
+        "policy": "paced Grid A1.25 D06",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 255947.8948548789,
+        "demand_served_pct": 72.77643205115933,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.10697650789844,
+        "radma_gain_pct": 27.689254804819996
+      },
+      {
+        "policy": "best static of 36 (Grid A1.0 D02)",
+        "model": "Grid A1.0 D02",
+        "correct_infs": 325486.4790213832,
+        "demand_served_pct": 100.0,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.10724989472166,
+        "radma_gain_pct": 0.40907401482209976
+      },
+      {
+        "policy": "best paced of 36 (Grid A1.0 D02)",
+        "model": "Grid A1.0 D02",
+        "correct_infs": 325306.0570118627,
+        "demand_served_pct": 99.94456850863233,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.10724989472166,
+        "radma_gain_pct": 0.46476313132443586
+      }
+    ],
+    "charged_k1": [
+      {
+        "policy": "RADMA (hysteresis, k=1)",
+        "model": "library (36)",
+        "correct_infs": 327025.36471385474,
+        "demand_served_pct": 99.84195382462029,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.09921424816644,
+        "radma_gain_pct": null
+      },
+      {
+        "policy": "static Grid A0.25 D02 (hysteresis)",
+        "model": "Grid A0.25 D02",
+        "correct_infs": 219677.04253335437,
+        "demand_served_pct": 99.9987682258573,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.10718800896056,
+        "radma_gain_pct": 48.86642725272546
+      },
+      {
+        "policy": "static Grid A1.25 D06 (hysteresis)",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 258001.08871521955,
+        "demand_served_pct": 73.36023885896446,
+        "shutdown_s": 4449.0,
+        "min_soc_pct": 41.70277777777578,
+        "radma_gain_pct": 26.7534824532558
+      },
+      {
+        "policy": "static Grid A1.5 D10 (hysteresis)",
+        "model": "Grid A1.5 D10",
+        "correct_infs": 30518.318400355864,
+        "demand_served_pct": 8.524854161935341,
+        "shutdown_s": 7531.0,
+        "min_soc_pct": 38.99999999999636,
+        "radma_gain_pct": 971.5707216359647
+      },
+      {
+        "policy": "paced Grid A1.25 D06",
+        "model": "Grid A1.25 D06",
+        "correct_infs": 255875.07744774196,
+        "demand_served_pct": 72.75572709052298,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.09787722186429,
+        "radma_gain_pct": 27.80665001680126
+      },
+      {
+        "policy": "best static of 36 (Grid A1.0 D02)",
+        "model": "Grid A1.0 D02",
+        "correct_infs": 325463.42982668325,
+        "demand_served_pct": 99.99291854003603,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.09921424816644,
+        "radma_gain_pct": 0.4799110265639541
+      },
+      {
+        "policy": "best paced of 36 (Grid A1.0 D02)",
+        "model": "Grid A1.0 D02",
+        "correct_infs": 325275.18425257306,
+        "demand_served_pct": 99.93508339595371,
+        "shutdown_s": 0.0,
+        "min_soc_pct": 45.09921424816644,
+        "radma_gain_pct": 0.5380614771776377
+      }
+    ],
+    "total_demand_infs": 642663.528943166,
+    "duration_s": 16684.0
+  }
+}

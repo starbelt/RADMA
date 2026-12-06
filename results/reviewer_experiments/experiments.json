@@ -1,0 +1,2418 @@
+{
+  "eLEO": {
+    "base_free": {
+      "rows": [
+        {
+          "policy": "RADMA (base_free)",
+          "model": "library (36)",
+          "correct_infs": 543834.310874497,
+          "demand_served_pct": 89.4935282743622,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12221177123682,
+          "radma_gain_pct": 44.310873994831965
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 511681.45743006794,
+          "demand_served_pct": 79.87371412867526,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 6.28376365364451
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114729633300335,
+          "radma_gain_pct": 875.4502541775104
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 500260.1365164263,
+          "demand_served_pct": 78.09084060768798,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 8.710303135784635
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523807.388308528,
+          "demand_served_pct": 83.22820981634183,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11741073837301,
+          "radma_gain_pct": 3.8233371680074493
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 520724.6000049859,
+          "demand_served_pct": 84.27107333644213,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11831894329885,
+          "radma_gain_pct": 4.437990997408198
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 58.274890607204945,
+        "Grid A0.75 D02": 30.030570041359468,
+        "Grid A1.5 D02": 5.544566325001499,
+        "Grid A1.0 D04": 2.25379128454115,
+        "Grid A1.0 D02": 1.4565725588922855,
+        "Grid A1.25 D02": 1.240784031648984,
+        "Grid A0.75 D04": 1.1988251513516754
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523807.388308528
+        ],
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.25 D02",
+          519262.18259172584
+        ],
+        [
+          "Grid A1.25 D04",
+          516978.39479652914
+        ],
+        [
+          "Grid A1.0 D06",
+          514630.47600440553
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.5 D02",
+          519407.18801390566
+        ],
+        [
+          "Grid A1.25 D02",
+          516017.32134935615
+        ],
+        [
+          "Grid A1.0 D02",
+          514299.8680983916
+        ],
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ]
+      ]
+    },
+    "hyst_k1": {
+      "rows": [
+        {
+          "policy": "RADMA (hyst_k1)",
+          "model": "library (36)",
+          "correct_infs": 538603.0652155941,
+          "demand_served_pct": 89.13668453556545,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11375342574696,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376845.5328706734,
+          "demand_served_pct": 94.1755903377834,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12052116118047,
+          "radma_gain_pct": 42.92409441945886
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 511616.168984049,
+          "demand_served_pct": 79.86352257180432,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11375342574696,
+          "radma_gain_pct": 5.2748325536964265
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55738.236161891815,
+          "demand_served_pct": 8.547607709168698,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.113717841850026,
+          "radma_gain_pct": 866.3080540460959
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 500189.3516154026,
+          "demand_served_pct": 78.07979105162967,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11375342574696,
+          "radma_gain_pct": 7.679834341960954
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523744.0786457311,
+          "demand_served_pct": 83.21815048916109,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114582710563184,
+          "radma_gain_pct": 2.837070083595905
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 520687.226886179,
+          "demand_served_pct": 84.26502508591629,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11403106642223,
+          "radma_gain_pct": 3.440806189265612
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16669.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 14.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 39.60645509628652,
+        "Grid A0.75 D02": 31.249625052492654,
+        "Grid A1.0 D04": 24.002639630451736,
+        "Grid A1.5 D02": 2.62763213150159,
+        "Grid A1.25 D02": 2.5136480892675026
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523744.0786457311
+        ],
+        [
+          "Grid A1.0 D04",
+          520687.226886179
+        ],
+        [
+          "Grid A1.25 D02",
+          519216.6319295175
+        ],
+        [
+          "Grid A1.25 D04",
+          516924.4446568958
+        ],
+        [
+          "Grid A1.0 D06",
+          514587.14229573077
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          520687.226886179
+        ],
+        [
+          "Grid A1.5 D02",
+          519337.50538245006
+        ],
+        [
+          "Grid A1.25 D02",
+          515964.88801026205
+        ],
+        [
+          "Grid A1.0 D02",
+          514269.0027134946
+        ],
+        [
+          "Grid A0.75 D02",
+          511478.78680922085
+        ]
+      ]
+    },
+    "fault": {
+      "rows": [
+        {
+          "policy": "RADMA (fault)",
+          "model": "library (36)",
+          "correct_infs": 466720.43213134,
+          "demand_served_pct": 81.17014144279936,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12221177123682,
+          "radma_gain_pct": 23.848076749358746
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 376611.8475577373,
+          "demand_served_pct": 58.78928503757456,
+          "shutdown_s": 4877.0,
+          "min_soc_pct": 39.07618518517766,
+          "radma_gain_pct": 23.926115218610697
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 43625.18289814455,
+          "demand_served_pct": 6.690038568337673,
+          "shutdown_s": 3626.0,
+          "min_soc_pct": 41.57170370369935,
+          "radma_gain_pct": 969.8417774454545
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 369674.73244899814,
+          "demand_served_pct": 57.70639813393906,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 26.251645342228176
+        },
+        {
+          "policy": "best static of 36 (Grid A0.75 D02)",
+          "model": "Grid A0.75 D02",
+          "correct_infs": 511498.0603214907,
+          "demand_served_pct": 89.56256501174002,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12053173219111,
+          "radma_gain_pct": -8.754212706497201
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.5 D04)",
+          "model": "Grid A0.5 D04",
+          "correct_infs": 488236.1734616147,
+          "demand_served_pct": 89.16862308715511,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12137749397513,
+          "radma_gain_pct": -4.406830648726245
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A0.5 D02": 29.766828508062098,
+        "Grid A1.25 D06": 26.356170952466584,
+        "Grid A0.75 D02": 12.293951927111431,
+        "Grid A1.0 D04": 8.82934723970509,
+        "Grid A1.5 D02": 7.318827549001979,
+        "Grid A1.0 D02": 6.929209374812684,
+        "Grid A0.5 D04": 4.633459209974225,
+        "Grid A0.75 D04": 3.872205238865911
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ],
+        [
+          "Grid A0.75 D04",
+          504546.1302250987
+        ],
+        [
+          "Grid A0.5 D04",
+          492917.4655633656
+        ],
+        [
+          "Grid A1.0 D02",
+          489874.9531301387
+        ],
+        [
+          "Grid A0.5 D02",
+          474154.74811186566
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.5 D04",
+          488236.1734616147
+        ],
+        [
+          "Grid A0.75 D02",
+          485605.8876502704
+        ],
+        [
+          "Grid A0.75 D04",
+          479013.84533132386
+        ],
+        [
+          "Grid A0.5 D02",
+          473912.74594479735
+        ],
+        [
+          "Grid A1.0 D02",
+          466668.28422689147
+        ]
+      ],
+      "events": [
+        {
+          "start": 5560.868605059198,
+          "duration": 1000000000.0,
+          "solar_scale": 0.6
+        }
+      ]
+    },
+    "eta0": {
+      "rows": [
+        {
+          "policy": "RADMA (eta0)",
+          "model": "library (36)",
+          "correct_infs": 543398.1700689917,
+          "demand_served_pct": 89.49406497949504,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12221177123682,
+          "radma_gain_pct": 44.195140471645324
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 511681.45743006794,
+          "demand_served_pct": 79.87371412867526,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 6.198526872211025
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114729633300335,
+          "radma_gain_pct": 874.6679687440974
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 491518.78030226537,
+          "demand_served_pct": 76.72631082610013,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 10.554915060381315
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523807.388308528,
+          "demand_served_pct": 83.22820981634183,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11741073837301,
+          "radma_gain_pct": 3.7400735838656307
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 517547.7445113413,
+          "demand_served_pct": 83.75694932102044,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11831894329885,
+          "radma_gain_pct": 4.994790496489917
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 56.836300425582934,
+        "Grid A0.75 D02": 30.030570041359468,
+        "Grid A1.5 D02": 6.078043517352994,
+        "Grid A1.0 D04": 2.499550440568243,
+        "Grid A1.0 D02": 2.0439968830546067,
+        "Grid A0.75 D04": 1.2707546604327757,
+        "Grid A1.25 D02": 1.240784031648984
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523807.388308528
+        ],
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.25 D02",
+          519262.18259172584
+        ],
+        [
+          "Grid A1.25 D04",
+          516978.39479652914
+        ],
+        [
+          "Grid A1.0 D06",
+          514630.47600440553
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          517547.7445113413
+        ],
+        [
+          "Grid A1.5 D02",
+          515779.7256537671
+        ],
+        [
+          "Grid A1.0 D02",
+          514299.8680983916
+        ],
+        [
+          "Grid A1.25 D02",
+          512543.4667253079
+        ],
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ]
+      ]
+    },
+    "acc_compress": {
+      "rows": [
+        {
+          "policy": "RADMA (acc_compress)",
+          "model": "library (36)",
+          "correct_infs": 568496.3740825898,
+          "demand_served_pct": 91.89993629674927,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 495483.1108851577,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12221177123682,
+          "radma_gain_pct": 14.735772338838595
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 516265.63897692104,
+          "demand_served_pct": 79.87371412867526,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 10.117027197311426
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114729633300335,
+          "radma_gain_pct": 919.6854474042715
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 504741.9938383245,
+          "demand_served_pct": 78.09084060768798,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11539982897376,
+          "radma_gain_pct": 12.631083013213008
+        },
+        {
+          "policy": "best static of 36 (Grid A0.75 D02)",
+          "model": "Grid A0.75 D02",
+          "correct_infs": 547764.0342262705,
+          "demand_served_pct": 89.56256501174002,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12053173219111,
+          "radma_gain_pct": 3.7849034549345983
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.75 D02)",
+          "model": "Grid A0.75 D02",
+          "correct_infs": 547764.0342262705,
+          "demand_served_pct": 89.56256501174002,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.12053173219111,
+          "radma_gain_pct": 3.7849034549345983
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 58.166996343583286,
+        "Grid A0.5 D02": 26.020499910088112,
+        "Grid A1.5 D02": 5.394713181082539,
+        "Grid A0.75 D02": 4.609482706947192,
+        "Grid A1.0 D04": 1.7922436012707548,
+        "Grid A1.0 D02": 1.6843493376491037,
+        "Grid A1.25 D02": 1.3906371755679434,
+        "Grid A0.75 D04": 0.9410777438110652
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.75 D02",
+          547764.0342262705
+        ],
+        [
+          "Grid A0.75 D04",
+          539997.1534546794
+        ],
+        [
+          "Grid A1.0 D02",
+          539980.9975828854
+        ],
+        [
+          "Grid A0.5 D04",
+          539976.8802047773
+        ],
+        [
+          "Grid A1.25 D02",
+          538205.8681877331
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.75 D02",
+          547764.0342262705
+        ],
+        [
+          "Grid A0.75 D04",
+          539997.1534546794
+        ],
+        [
+          "Grid A1.0 D02",
+          539980.9975828854
+        ],
+        [
+          "Grid A0.5 D04",
+          539976.8802047773
+        ],
+        [
+          "Grid A0.5 D02",
+          536975.9895390176
+        ]
+      ]
+    },
+    "idle_on_0.5": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_on_0.5)",
+          "model": "library (36)",
+          "correct_infs": 543194.6385155089,
+          "demand_served_pct": 89.49389086136314,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11294061027543,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11754108010032,
+          "radma_gain_pct": 44.141131712393985
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 470660.6269940173,
+          "demand_served_pct": 73.47034336744711,
+          "shutdown_s": 1216.0,
+          "min_soc_pct": 43.29610982996399,
+          "radma_gain_pct": 15.41110672136456
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114729633300335,
+          "radma_gain_pct": 874.3029036836402
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 456597.3346237246,
+          "demand_served_pct": 71.27505686997313,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11294061027543,
+          "radma_gain_pct": 18.965792685397055
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523807.388308528,
+          "demand_served_pct": 83.22820981634183,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114393098238295,
+          "radma_gain_pct": 3.7012174016074706
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 518912.6124041526,
+          "demand_served_pct": 83.97783168818363,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11513415346356,
+          "radma_gain_pct": 4.6794056515327735
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 53.73134328358209,
+        "Grid A0.75 D02": 30.030570041359468,
+        "Grid A1.5 D02": 8.919259126056463,
+        "Grid A1.0 D04": 3.2248396571360067,
+        "Grid A1.0 D02": 1.6903434634058623,
+        "Grid A1.25 D02": 1.2048192771084338,
+        "Grid A0.75 D04": 1.1988251513516754
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523807.388308528
+        ],
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.25 D02",
+          519262.18259172584
+        ],
+        [
+          "Grid A1.25 D04",
+          516978.39479652914
+        ],
+        [
+          "Grid A1.0 D06",
+          514630.47600440553
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          518912.6124041526
+        ],
+        [
+          "Grid A1.0 D02",
+          514299.8680983916
+        ],
+        [
+          "Grid A1.5 D02",
+          512180.0505874269
+        ],
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ],
+        [
+          "Grid A0.75 D04",
+          510631.84569226886
+        ]
+      ]
+    },
+    "idle_on_0.26": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_on_0.26)",
+          "model": "library (36)",
+          "correct_infs": 543648.2218339948,
+          "demand_served_pct": 89.49381091103179,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11412103525064,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11978301184584,
+          "radma_gain_pct": 44.26149374879241
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 511681.45743006794,
+          "demand_served_pct": 79.87371412867526,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11412103525064,
+          "radma_gain_pct": 6.247395511355977
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11472963330034,
+          "radma_gain_pct": 875.1164749395552
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 488635.8701486071,
+          "demand_served_pct": 76.27628720665702,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11412103525064,
+          "radma_gain_pct": 11.258353110396298
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523807.388308528,
+          "demand_served_pct": 83.22820981634183,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.115841565502954,
+          "radma_gain_pct": 3.7878109336213472
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 520356.69380182907,
+          "demand_served_pct": 84.21153351322828,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.1166628525845,
+          "radma_gain_pct": 4.476069647916559
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 57.05808307858299,
+        "Grid A0.75 D02": 30.030570041359468,
+        "Grid A1.5 D02": 6.389738056704429,
+        "Grid A1.0 D04": 2.54750344662231,
+        "Grid A1.0 D02": 1.5344961937301445,
+        "Grid A1.25 D02": 1.240784031648984,
+        "Grid A0.75 D04": 1.1988251513516754
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523807.388308528
+        ],
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.25 D02",
+          519262.18259172584
+        ],
+        [
+          "Grid A1.25 D04",
+          516978.39479652914
+        ],
+        [
+          "Grid A1.0 D06",
+          514630.47600440553
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          520356.69380182907
+        ],
+        [
+          "Grid A1.5 D02",
+          516972.95670072094
+        ],
+        [
+          "Grid A1.0 D02",
+          514299.8680983916
+        ],
+        [
+          "Grid A1.25 D02",
+          513851.8785001503
+        ],
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ]
+      ]
+    },
+    "idle_0.5": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_0.5)",
+          "model": "library (36)",
+          "correct_infs": 543194.6385155089,
+          "demand_served_pct": 89.49389086136314,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11294061027543,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11754108010032,
+          "radma_gain_pct": 44.141131712393985
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 484882.2340111005,
+          "demand_served_pct": 75.69034285509427,
+          "shutdown_s": 836.0,
+          "min_soc_pct": 44.684998718852874,
+          "radma_gain_pct": 12.02609632075598
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114729633300335,
+          "radma_gain_pct": 874.3029036836402
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 456597.3346237243,
+          "demand_served_pct": 71.27505686997313,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11294061027543,
+          "radma_gain_pct": 18.965792685397133
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523807.388308528,
+          "demand_served_pct": 83.22820981634183,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114393098238295,
+          "radma_gain_pct": 3.7012174016074706
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 518912.6124041526,
+          "demand_served_pct": 83.97783168818363,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11513415346356,
+          "radma_gain_pct": 4.6794056515327735
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 53.73134328358209,
+        "Grid A0.75 D02": 30.030570041359468,
+        "Grid A1.5 D02": 8.919259126056463,
+        "Grid A1.0 D04": 3.2248396571360067,
+        "Grid A1.0 D02": 1.6903434634058623,
+        "Grid A1.25 D02": 1.2048192771084338,
+        "Grid A0.75 D04": 1.1988251513516754
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523807.388308528
+        ],
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.25 D02",
+          519262.18259172584
+        ],
+        [
+          "Grid A1.25 D04",
+          516978.39479652914
+        ],
+        [
+          "Grid A1.0 D06",
+          514630.47600440553
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          518912.6124041526
+        ],
+        [
+          "Grid A1.0 D02",
+          514299.8680983916
+        ],
+        [
+          "Grid A1.5 D02",
+          512180.05058742675
+        ],
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ],
+        [
+          "Grid A0.75 D04",
+          510631.84569226886
+        ]
+      ]
+    },
+    "idle_0.26": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_0.26)",
+          "model": "library (36)",
+          "correct_infs": 543648.2218339939,
+          "demand_served_pct": 89.49381091103163,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114121035250626,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 376849.1561446525,
+          "demand_served_pct": 94.17649581213874,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11978301184584,
+          "radma_gain_pct": 44.26149374879216
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 511681.45743006794,
+          "demand_served_pct": 79.87371412867526,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11412103525064,
+          "radma_gain_pct": 6.247395511355794
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 55752.13175099868,
+          "demand_served_pct": 8.549738634952359,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11472963330034,
+          "radma_gain_pct": 875.1164749395537
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 488635.8701485113,
+          "demand_served_pct": 76.27628720664596,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.114121035250626,
+          "radma_gain_pct": 11.258353110417922
+        },
+        {
+          "policy": "best static of 36 (Grid A1.5 D02)",
+          "model": "Grid A1.5 D02",
+          "correct_infs": 523807.388308528,
+          "demand_served_pct": 83.22820981634183,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.115841565502954,
+          "radma_gain_pct": 3.787810933621169
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D04)",
+          "model": "Grid A1.0 D04",
+          "correct_infs": 520356.693801819,
+          "demand_served_pct": 84.21153351322809,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.1166628525845,
+          "radma_gain_pct": 4.476069647918402
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 0.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.25 D06": 57.05808307858299,
+        "Grid A0.75 D02": 30.030570041359468,
+        "Grid A1.5 D02": 6.389738056704429,
+        "Grid A1.0 D04": 2.54750344662231,
+        "Grid A1.0 D02": 1.5344961937301445,
+        "Grid A1.25 D02": 1.240784031648984,
+        "Grid A0.75 D04": 1.1988251513516754
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.5 D02",
+          523807.388308528
+        ],
+        [
+          "Grid A1.0 D04",
+          520724.6000049859
+        ],
+        [
+          "Grid A1.25 D02",
+          519262.18259172584
+        ],
+        [
+          "Grid A1.25 D04",
+          516978.39479652914
+        ],
+        [
+          "Grid A1.0 D06",
+          514630.47600440553
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D04",
+          520356.693801819
+        ],
+        [
+          "Grid A1.5 D02",
+          516972.95670072094
+        ],
+        [
+          "Grid A1.0 D02",
+          514299.8680983916
+        ],
+        [
+          "Grid A1.25 D02",
+          513851.878500144
+        ],
+        [
+          "Grid A0.75 D02",
+          511498.0603214907
+        ]
+      ]
+    }
+  },
+  "SSO": {
+    "base_free": {
+      "rows": [
+        {
+          "policy": "RADMA (base_free)",
+          "model": "library (36)",
+          "correct_infs": 326817.9596288191,
+          "demand_served_pct": 99.48510299018923,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 219679.74849169306,
+          "demand_served_pct": 100.0,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.109274958902986,
+          "radma_gain_pct": 48.77018108074597
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 258073.78132251845,
+          "demand_served_pct": 73.38090833389298,
+          "shutdown_s": 4448.0,
+          "min_soc_pct": 41.70555555555356,
+          "radma_gain_pct": 26.637412740657318
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 30533.15757615526,
+          "demand_served_pct": 8.528999272682062,
+          "shutdown_s": 7531.0,
+          "min_soc_pct": 38.99999999999636,
+          "radma_gain_pct": 970.37065791075
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 255947.8948548789,
+          "demand_served_pct": 72.77643205115933,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": 27.689254804819996
+        },
+        {
+          "policy": "best static of 36 (Grid A1.0 D02)",
+          "model": "Grid A1.0 D02",
+          "correct_infs": 325486.4790213832,
+          "demand_served_pct": 100.0,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": 0.40907401482209976
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D02)",
+          "model": "Grid A1.0 D02",
+          "correct_infs": 325306.0570118627,
+          "demand_served_pct": 99.94456850863233,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": 0.46476313132443586
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.0 D02": 78.28927650902115,
+        "Grid A1.0 D04": 20.661751483546126,
+        "Grid A1.25 D06": 0.9290894922975483,
+        "Grid A1.5 D02": 0.11988251513516752
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.0 D02",
+          325486.4790213832
+        ],
+        [
+          "Grid A0.75 D04",
+          321064.80996184406
+        ],
+        [
+          "Grid A0.75 D02",
+          313532.4315477188
+        ],
+        [
+          "Grid A1.0 D04",
+          303893.4398598175
+        ],
+        [
+          "Grid A0.5 D08",
+          302904.38346931164
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D02",
+          325306.0570118627
+        ],
+        [
+          "Grid A0.75 D04",
+          321049.43620752427
+        ],
+        [
+          "Grid A0.75 D06",
+          319875.39122556313
+        ],
+        [
+          "Grid A0.75 D02",
+          313524.5612049792
+        ],
+        [
+          "Grid A1.0 D04",
+          310323.04330144805
+        ]
+      ]
+    },
+    "hyst_k1": {
+      "rows": [
+        {
+          "policy": "RADMA (hyst_k1)",
+          "model": "library (36)",
+          "correct_infs": 327025.36471385474,
+          "demand_served_pct": 99.84195382462029,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.09921424816644,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 219677.04253335437,
+          "demand_served_pct": 99.9987682258573,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10718800896056,
+          "radma_gain_pct": 48.86642725272546
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 258001.08871521955,
+          "demand_served_pct": 73.36023885896446,
+          "shutdown_s": 4449.0,
+          "min_soc_pct": 41.70277777777578,
+          "radma_gain_pct": 26.7534824532558
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 30518.318400355864,
+          "demand_served_pct": 8.524854161935341,
+          "shutdown_s": 7531.0,
+          "min_soc_pct": 38.99999999999636,
+          "radma_gain_pct": 971.5707216359647
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 255875.07744774196,
+          "demand_served_pct": 72.75572709052298,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.09787722186429,
+          "radma_gain_pct": 27.80665001680126
+        },
+        {
+          "policy": "best static of 36 (Grid A1.0 D02)",
+          "model": "Grid A1.0 D02",
+          "correct_infs": 325463.42982668325,
+          "demand_served_pct": 99.99291854003603,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.09921424816644,
+          "radma_gain_pct": 0.4799110265639541
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D02)",
+          "model": "Grid A1.0 D02",
+          "correct_infs": 325275.18425257306,
+          "demand_served_pct": 99.93508339595371,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.09921424816644,
+          "radma_gain_pct": 0.5380614771776377
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16674.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 9.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.0 D02": 89.5286074127384,
+        "Grid A1.5 D02": 10.471392587261604
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.0 D02",
+          325463.42982668325
+        ],
+        [
+          "Grid A0.75 D04",
+          321047.8246760827
+        ],
+        [
+          "Grid A0.75 D02",
+          313518.03757101623
+        ],
+        [
+          "Grid A1.0 D04",
+          303848.4164962103
+        ],
+        [
+          "Grid A0.5 D08",
+          302893.4144909835
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D02",
+          325275.18425257306
+        ],
+        [
+          "Grid A0.75 D04",
+          321030.6888256964
+        ],
+        [
+          "Grid A0.75 D06",
+          319835.7947585967
+        ],
+        [
+          "Grid A0.75 D02",
+          313506.25528144365
+        ],
+        [
+          "Grid A1.0 D04",
+          310271.50903289503
+        ]
+      ]
+    },
+    "fault": {
+      "rows": [
+        {
+          "policy": "RADMA (fault)",
+          "model": "library (36)",
+          "correct_infs": 213556.17332312395,
+          "demand_served_pct": 70.15420046704918,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 183280.2467419313,
+          "demand_served_pct": 83.43065211987933,
+          "shutdown_s": 2763.0,
+          "min_soc_pct": 44.860937818389665,
+          "radma_gain_pct": 16.518925044782822
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 162087.59769513377,
+          "demand_served_pct": 46.08811901610147,
+          "shutdown_s": 9030.0,
+          "min_soc_pct": 41.70555555555356,
+          "radma_gain_pct": 31.75355570683209
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 19667.71870038854,
+          "demand_served_pct": 5.493894893528673,
+          "shutdown_s": 10783.0,
+          "min_soc_pct": 38.587222222219474,
+          "radma_gain_pct": 985.8207633349215
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 155900.57529842074,
+          "demand_served_pct": 44.328896048828156,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": 36.98228689300242
+        },
+        {
+          "policy": "best static of 36 (Grid A0.5 D04)",
+          "model": "Grid A0.5 D04",
+          "correct_infs": 231488.65090280335,
+          "demand_served_pct": 77.00994420813132,
+          "shutdown_s": 3850.0,
+          "min_soc_pct": 42.48650824988877,
+          "radma_gain_pct": -7.746590387797812
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.5 D02)",
+          "model": "Grid A0.5 D02",
+          "correct_infs": 230076.41903812758,
+          "demand_served_pct": 81.29855382097652,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.109034180431124,
+          "radma_gain_pct": -7.1803298156626605
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A0.5 D02": 66.07924234250434,
+        "Grid A1.0 D02": 29.335251453575495,
+        "Grid A1.0 D04": 3.722352094946952,
+        "Grid A1.25 D06": 0.7013127135407301,
+        "Grid A1.5 D02": 0.08391776059461728,
+        "Grid A0.5 D04": 0.02997062878379188,
+        "Grid A0.75 D02": 0.023976503027033507,
+        "Grid A0.75 D04": 0.023976503027033507
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.5 D04",
+          231488.65090280335
+        ],
+        [
+          "Grid A0.5 D02",
+          228888.75306765398
+        ],
+        [
+          "Grid A0.75 D02",
+          220531.4781130866
+        ],
+        [
+          "Grid A0.5 D06",
+          210080.88864302434
+        ],
+        [
+          "Grid A0.75 D06",
+          199779.03513393083
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.5 D02",
+          230076.41903812758
+        ],
+        [
+          "Grid A0.5 D04",
+          229274.425410852
+        ],
+        [
+          "Grid A0.75 D02",
+          216989.8738687754
+        ],
+        [
+          "Grid A0.75 D04",
+          210989.29582630447
+        ],
+        [
+          "Grid A0.5 D06",
+          207006.24725228557
+        ]
+      ],
+      "events": [
+        {
+          "start": 5561.138496746761,
+          "duration": 1000000000.0,
+          "solar_scale": 0.6
+        }
+      ]
+    },
+    "eta0": {
+      "rows": [
+        {
+          "policy": "RADMA (eta0)",
+          "model": "library (36)",
+          "correct_infs": 322942.9111274037,
+          "demand_served_pct": 99.74811663489653,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.107336118273345,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 219679.74849169306,
+          "demand_served_pct": 100.0,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.109274958902986,
+          "radma_gain_pct": 47.0062276312263
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 247736.64226348497,
+          "demand_served_pct": 70.44163782823209,
+          "shutdown_s": 4940.0,
+          "min_soc_pct": 40.38297788095227,
+          "radma_gain_pct": 30.357345678372322
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 29449.304268363165,
+          "demand_served_pct": 8.226240409606913,
+          "shutdown_s": 7856.0,
+          "min_soc_pct": 37.00000000000622,
+          "radma_gain_pct": 996.6062497929205
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 244392.87822372396,
+          "demand_served_pct": 69.49086924864753,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.107336118273345,
+          "radma_gain_pct": 32.14088457674814
+        },
+        {
+          "policy": "best static of 36 (Grid A0.75 D04)",
+          "model": "Grid A0.75 D04",
+          "correct_infs": 321064.80996184406,
+          "demand_served_pct": 100.0,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10765771323751,
+          "radma_gain_pct": 0.5849601411574391
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.75 D04)",
+          "model": "Grid A0.75 D04",
+          "correct_infs": 321029.11985906784,
+          "demand_served_pct": 99.98888383227663,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10765771323751,
+          "radma_gain_pct": 0.5961425770895938
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A0.75 D04": 51.243781094527364,
+        "Grid A1.0 D02": 45.25564946352574,
+        "Grid A1.0 D04": 2.4935563148114848,
+        "Grid A1.25 D06": 0.8991188635137565,
+        "Grid A1.5 D02": 0.10789426362165079
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.75 D04",
+          321064.80996184406
+        ],
+        [
+          "Grid A0.75 D02",
+          313532.4315477188
+        ],
+        [
+          "Grid A0.5 D08",
+          302904.38346931164
+        ],
+        [
+          "Grid A0.5 D04",
+          300595.79095028166
+        ],
+        [
+          "Grid A1.0 D04",
+          298790.1584584412
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.75 D04",
+          321029.11985906784
+        ],
+        [
+          "Grid A1.0 D02",
+          317291.7748150846
+        ],
+        [
+          "Grid A0.75 D02",
+          313515.33808160655
+        ],
+        [
+          "Grid A0.75 D06",
+          305859.2370146647
+        ],
+        [
+          "Grid A0.5 D08",
+          302840.7370975708
+        ]
+      ]
+    },
+    "acc_compress": {
+      "rows": [
+        {
+          "policy": "RADMA (acc_compress)",
+          "model": "library (36)",
+          "correct_infs": 342649.10139541933,
+          "demand_served_pct": 99.90235336402894,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 288836.0061481466,
+          "demand_served_pct": 100.0,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.109274958902986,
+          "radma_gain_pct": 18.631020406670327
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 260385.87813369988,
+          "demand_served_pct": 73.38090833389298,
+          "shutdown_s": 4448.0,
+          "min_soc_pct": 41.70555555555356,
+          "radma_gain_pct": 31.59281288652678
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 30533.15757615526,
+          "demand_served_pct": 8.528999272682062,
+          "shutdown_s": 7531.0,
+          "min_soc_pct": 38.99999999999636,
+          "radma_gain_pct": 1022.2196739423036
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 258240.94573555535,
+          "demand_served_pct": 72.77643205115933,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": 32.68581418002545
+        },
+        {
+          "policy": "best static of 36 (Grid A1.0 D02)",
+          "model": "Grid A1.0 D02",
+          "correct_infs": 341739.3714129903,
+          "demand_served_pct": 100.0,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": 0.2662057867864471
+        },
+        {
+          "policy": "best paced of 36 (Grid A1.0 D02)",
+          "model": "Grid A1.0 D02",
+          "correct_infs": 341549.9401828266,
+          "demand_served_pct": 99.94456850863233,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10724989472166,
+          "radma_gain_pct": 0.3218156653765977
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A1.0 D02": 79.3921956482647,
+        "Grid A1.0 D04": 15.123179284301386,
+        "Grid A0.75 D04": 2.9071509920278125,
+        "Grid A1.5 D02": 1.6184139543247618,
+        "Grid A1.25 D06": 0.9590601210813402
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A1.0 D02",
+          341739.3714129903
+        ],
+        [
+          "Grid A0.75 D04",
+          339528.5368832223
+        ],
+        [
+          "Grid A0.75 D02",
+          335762.3476761581
+        ],
+        [
+          "Grid A0.5 D08",
+          330448.32363695535
+        ],
+        [
+          "Grid A0.5 D04",
+          329294.02737744147
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A1.0 D02",
+          341549.9401828266
+        ],
+        [
+          "Grid A0.75 D04",
+          339512.2790183033
+        ],
+        [
+          "Grid A0.75 D06",
+          336972.8803794343
+        ],
+        [
+          "Grid A0.75 D02",
+          335753.91931440233
+        ],
+        [
+          "Grid A0.5 D08",
+          330432.15204941586
+        ]
+      ]
+    },
+    "idle_on_0.5": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_on_0.5)",
+          "model": "library (36)",
+          "correct_infs": 0.0,
+          "demand_served_pct": 0.0,
+          "shutdown_s": 11704.0,
+          "min_soc_pct": 23.783333333351457,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 55531.441270041374,
+          "demand_served_pct": 25.278361638392383,
+          "shutdown_s": 12465.0,
+          "min_soc_pct": 14.631946894563036,
+          "radma_gain_pct": -100.0
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 70267.11789893551,
+          "demand_served_pct": 19.979809304939895,
+          "shutdown_s": 13282.0,
+          "min_soc_pct": 4.788888888875965,
+          "radma_gain_pct": -100.0
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 11253.252590549457,
+          "demand_served_pct": 3.143434573405625,
+          "shutdown_s": 13282.0,
+          "min_soc_pct": 4.788888888875965,
+          "radma_gain_pct": -100.0
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 0.0,
+          "demand_served_pct": 0.0,
+          "shutdown_s": 11704.0,
+          "min_soc_pct": 23.783333333351457,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "best static of 36 (Grid A0.75 D04)",
+          "model": "Grid A0.75 D04",
+          "correct_infs": 76316.64144923569,
+          "demand_served_pct": 23.769855518673985,
+          "shutdown_s": 12710.0,
+          "min_soc_pct": 11.674074074064897,
+          "radma_gain_pct": -100.0
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.25 D02)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 0.0,
+          "demand_served_pct": 0.0,
+          "shutdown_s": 11704.0,
+          "min_soc_pct": 23.783333333351457,
+          "radma_gain_pct": null
+        }
+      ],
+      "paced_any_shutdown": {
+        "Grid A0.25 D02": 11704.0,
+        "Grid A0.25 D04": 11704.0,
+        "Grid A0.25 D06": 11704.0,
+        "Grid A0.25 D08": 11704.0,
+        "Grid A0.25 D10": 11704.0,
+        "Grid A0.25 D12": 11704.0,
+        "Grid A0.5 D02": 11704.0,
+        "Grid A0.5 D04": 11704.0,
+        "Grid A0.5 D06": 11704.0,
+        "Grid A0.5 D08": 11704.0,
+        "Grid A0.5 D10": 11704.0,
+        "Grid A0.5 D12": 11704.0,
+        "Grid A0.75 D02": 11704.0,
+        "Grid A0.75 D04": 11704.0,
+        "Grid A0.75 D06": 11704.0,
+        "Grid A0.75 D08": 11704.0,
+        "Grid A0.75 D10": 11704.0,
+        "Grid A0.75 D12": 11704.0,
+        "Grid A1.0 D02": 11704.0,
+        "Grid A1.0 D04": 11704.0,
+        "Grid A1.0 D06": 11704.0,
+        "Grid A1.0 D08": 11704.0,
+        "Grid A1.0 D10": 11704.0,
+        "Grid A1.0 D12": 11704.0,
+        "Grid A1.25 D02": 11704.0,
+        "Grid A1.25 D04": 11704.0,
+        "Grid A1.25 D06": 11704.0,
+        "Grid A1.25 D08": 11704.0,
+        "Grid A1.25 D10": 11704.0,
+        "Grid A1.25 D12": 11704.0,
+        "Grid A1.5 D02": 11704.0,
+        "Grid A1.5 D04": 11704.0,
+        "Grid A1.5 D06": 11704.0,
+        "Grid A1.5 D08": 11704.0,
+        "Grid A1.5 D10": 11704.0,
+        "Grid A1.5 D12": 11704.0
+      },
+      "paced_any_below_disable": {
+        "Grid A0.25 D02": 7318.0,
+        "Grid A0.25 D04": 7318.0,
+        "Grid A0.25 D06": 7318.0,
+        "Grid A0.25 D08": 7318.0,
+        "Grid A0.25 D10": 7318.0,
+        "Grid A0.25 D12": 7318.0,
+        "Grid A0.5 D02": 7318.0,
+        "Grid A0.5 D04": 7318.0,
+        "Grid A0.5 D06": 7318.0,
+        "Grid A0.5 D08": 7318.0,
+        "Grid A0.5 D10": 7318.0,
+        "Grid A0.5 D12": 7318.0,
+        "Grid A0.75 D02": 7318.0,
+        "Grid A0.75 D04": 7318.0,
+        "Grid A0.75 D06": 7318.0,
+        "Grid A0.75 D08": 7318.0,
+        "Grid A0.75 D10": 7318.0,
+        "Grid A0.75 D12": 7318.0,
+        "Grid A1.0 D02": 7318.0,
+        "Grid A1.0 D04": 7318.0,
+        "Grid A1.0 D06": 7318.0,
+        "Grid A1.0 D08": 7318.0,
+        "Grid A1.0 D10": 7318.0,
+        "Grid A1.0 D12": 7318.0,
+        "Grid A1.25 D02": 7318.0,
+        "Grid A1.25 D04": 7318.0,
+        "Grid A1.25 D06": 7318.0,
+        "Grid A1.25 D08": 7318.0,
+        "Grid A1.25 D10": 7318.0,
+        "Grid A1.25 D12": 7318.0,
+        "Grid A1.5 D02": 7318.0,
+        "Grid A1.5 D04": 7318.0,
+        "Grid A1.5 D06": 7318.0,
+        "Grid A1.5 D08": 7318.0,
+        "Grid A1.5 D10": 7318.0,
+        "Grid A1.5 D12": 7318.0
+      },
+      "radma_time_in_state_s": {
+        "active": 0.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 11704.0,
+        "no_budget": 4980.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {},
+      "static_ranking_top5": [
+        [
+          "Grid A0.75 D04",
+          76316.64144923569
+        ],
+        [
+          "Grid A1.0 D04",
+          75733.73720443521
+        ],
+        [
+          "Grid A1.0 D02",
+          75567.74976176777
+        ],
+        [
+          "Grid A0.75 D02",
+          75097.58555229011
+        ],
+        [
+          "Grid A0.5 D04",
+          75051.49146739017
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.25 D02",
+          0.0
+        ],
+        [
+          "Grid A0.25 D04",
+          0.0
+        ],
+        [
+          "Grid A0.25 D06",
+          0.0
+        ],
+        [
+          "Grid A0.25 D08",
+          0.0
+        ],
+        [
+          "Grid A0.25 D10",
+          0.0
+        ]
+      ]
+    },
+    "idle_on_0.26": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_on_0.26)",
+          "model": "library (36)",
+          "correct_infs": 221045.93757392248,
+          "demand_served_pct": 77.89251621979865,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 183963.62020028,
+          "demand_served_pct": 83.74172925058467,
+          "shutdown_s": 2710.0,
+          "min_soc_pct": 42.494444444445335,
+          "radma_gain_pct": 20.15741880556122
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 151948.96776665276,
+          "demand_served_pct": 43.205292757655094,
+          "shutdown_s": 9491.0,
+          "min_soc_pct": 31.6294444444457,
+          "radma_gain_pct": 45.473800067784325
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 20145.324146293537,
+          "demand_served_pct": 5.627307118929907,
+          "shutdown_s": 10635.0,
+          "min_soc_pct": 28.600000000000648,
+          "radma_gain_pct": 997.2567925375968
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 134371.90604495854,
+          "demand_served_pct": 38.20741676898167,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": 64.50309002833099
+        },
+        {
+          "policy": "best static of 36 (Grid A0.5 D04)",
+          "model": "Grid A0.5 D04",
+          "correct_infs": 239824.3655286716,
+          "demand_served_pct": 79.78300852799947,
+          "shutdown_s": 3382.0,
+          "min_soc_pct": 41.154586574483986,
+          "radma_gain_pct": -7.830075110739367
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.5 D02)",
+          "model": "Grid A0.5 D02",
+          "correct_infs": 222064.02614593264,
+          "demand_served_pct": 78.46733818616798,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": -0.4584662314197227
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A0.5 D02": 98.98099862135108,
+        "Grid A1.25 D06": 0.7192950908110053,
+        "Grid A1.5 D02": 0.08391776059461728,
+        "Grid A0.5 D04": 0.06593538332434214,
+        "Grid A1.0 D04": 0.053947131810825395,
+        "Grid A1.0 D02": 0.04195888029730864,
+        "Grid A0.75 D04": 0.03596475454055026,
+        "Grid A0.75 D02": 0.01798237727027513
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.5 D04",
+          239824.3655286716
+        ],
+        [
+          "Grid A0.5 D02",
+          233532.64013967916
+        ],
+        [
+          "Grid A0.75 D02",
+          205211.20609510186
+        ],
+        [
+          "Grid A0.75 D04",
+          202849.24581423323
+        ],
+        [
+          "Grid A0.5 D06",
+          197524.85718644745
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.5 D02",
+          222064.02614593264
+        ],
+        [
+          "Grid A0.5 D04",
+          220522.67664941924
+        ],
+        [
+          "Grid A0.75 D02",
+          200836.33532731823
+        ],
+        [
+          "Grid A0.5 D06",
+          196895.69159872617
+        ],
+        [
+          "Grid A0.75 D04",
+          196147.92287182645
+        ]
+      ]
+    },
+    "idle_0.5": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_0.5)",
+          "model": "library (36)",
+          "correct_infs": 3552.5118777947605,
+          "demand_served_pct": 1.0602344561446122,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11481481481482,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 154505.513119237,
+          "demand_served_pct": 70.33216041991132,
+          "shutdown_s": 4958.0,
+          "min_soc_pct": 41.268983931602826,
+          "radma_gain_pct": -97.70072160787353
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 191030.37755792125,
+          "demand_served_pct": 54.31773252102815,
+          "shutdown_s": 7554.0,
+          "min_soc_pct": 38.9907407407371,
+          "radma_gain_pct": -98.14034190624075
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 30456.282582367814,
+          "demand_served_pct": 8.50752534669043,
+          "shutdown_s": 7533.0,
+          "min_soc_pct": 38.9907407407371,
+          "radma_gain_pct": -88.33570095697945
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 3063.443185205442,
+          "demand_served_pct": 0.8710619203843852,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11481481481482,
+          "radma_gain_pct": 15.964673180531666
+        },
+        {
+          "policy": "best static of 36 (Grid A0.75 D04)",
+          "model": "Grid A0.75 D04",
+          "correct_infs": 210579.73069262787,
+          "demand_served_pct": 65.58791999585732,
+          "shutdown_s": 5747.0,
+          "min_soc_pct": 40.57962962962696,
+          "radma_gain_pct": -98.3129848888542
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.75 D04)",
+          "model": "Grid A0.75 D04",
+          "correct_infs": 3255.6803539613716,
+          "demand_served_pct": 1.0140259078372005,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.11481481481482,
+          "radma_gain_pct": 9.117342354332086
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 14235.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 2449.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A0.5 D02": 98.94625922023182,
+        "Grid A1.25 D06": 0.8008429926238146,
+        "Grid A1.0 D04": 0.06322444678609061,
+        "Grid A1.5 D02": 0.06322444678609061,
+        "Grid A0.5 D04": 0.04214963119072709,
+        "Grid A1.0 D02": 0.04214963119072709,
+        "Grid A0.75 D02": 0.021074815595363543,
+        "Grid A0.75 D04": 0.021074815595363543
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.75 D04",
+          210579.73069262787
+        ],
+        [
+          "Grid A0.5 D04",
+          208433.56194942805
+        ],
+        [
+          "Grid A1.0 D02",
+          207878.3161995769
+        ],
+        [
+          "Grid A0.75 D02",
+          207447.08952803523
+        ],
+        [
+          "Grid A1.0 D04",
+          207232.80632022728
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.75 D04",
+          3255.6803539613716
+        ],
+        [
+          "Grid A1.5 D02",
+          3214.208076430739
+        ],
+        [
+          "Grid A1.0 D04",
+          3203.5213059932316
+        ],
+        [
+          "Grid A1.0 D06",
+          3199.0372061453922
+        ],
+        [
+          "Grid A0.75 D06",
+          3189.9682584839525
+        ]
+      ]
+    },
+    "idle_0.26": {
+      "rows": [
+        {
+          "policy": "RADMA (idle_0.26)",
+          "model": "library (36)",
+          "correct_infs": 221045.93757396788,
+          "demand_served_pct": 77.8925162198212,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": null
+        },
+        {
+          "policy": "static Grid A0.25 D02 (hysteresis)",
+          "model": "Grid A0.25 D02",
+          "correct_infs": 196843.50160143198,
+          "demand_served_pct": 89.60475553752453,
+          "shutdown_s": 1742.0,
+          "min_soc_pct": 44.07851851851797,
+          "radma_gain_pct": 12.295267954306615
+        },
+        {
+          "policy": "static Grid A1.25 D06 (hysteresis)",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 218884.09486360868,
+          "demand_served_pct": 62.23768109500762,
+          "shutdown_s": 6302.0,
+          "min_soc_pct": 40.10351851851556,
+          "radma_gain_pct": 0.9876655093218566
+        },
+        {
+          "policy": "static Grid A1.5 D10 (hysteresis)",
+          "model": "Grid A1.5 D10",
+          "correct_infs": 30510.465258418673,
+          "demand_served_pct": 8.522660499465486,
+          "shutdown_s": 7532.0,
+          "min_soc_pct": 38.995185185181555,
+          "radma_gain_pct": 624.4921888333881
+        },
+        {
+          "policy": "paced Grid A1.25 D06",
+          "model": "Grid A1.25 D06",
+          "correct_infs": 134371.90604501154,
+          "demand_served_pct": 38.20741676899082,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": 64.50309002829991
+        },
+        {
+          "policy": "best static of 36 (Grid A0.5 D04)",
+          "model": "Grid A0.5 D04",
+          "correct_infs": 264951.7866077002,
+          "demand_served_pct": 88.14221442359505,
+          "shutdown_s": 1987.0,
+          "min_soc_pct": 43.59088287077807,
+          "radma_gain_pct": -16.57125984915186
+        },
+        {
+          "policy": "best paced of 36 (Grid A0.5 D02)",
+          "model": "Grid A0.5 D02",
+          "correct_infs": 222064.02614604702,
+          "demand_served_pct": 78.46733818621509,
+          "shutdown_s": 0.0,
+          "min_soc_pct": 45.10697650789844,
+          "radma_gain_pct": -0.4584662314505479
+        }
+      ],
+      "paced_any_shutdown": {},
+      "paced_any_below_disable": {},
+      "radma_time_in_state_s": {
+        "active": 16683.0,
+        "blind": 0.0,
+        "blocked": 0.0,
+        "recharge_lock": 0.0,
+        "no_budget": 1.0,
+        "switching": 0.0
+      },
+      "radma_utilization_pct": {
+        "Grid A0.5 D02": 98.98099862135108,
+        "Grid A1.25 D06": 0.7192950908110053,
+        "Grid A1.5 D02": 0.08391776059461728,
+        "Grid A0.5 D04": 0.06593538332434214,
+        "Grid A1.0 D04": 0.053947131810825395,
+        "Grid A1.0 D02": 0.04195888029730864,
+        "Grid A0.75 D04": 0.03596475454055026,
+        "Grid A0.75 D02": 0.01798237727027513
+      },
+      "static_ranking_top5": [
+        [
+          "Grid A0.5 D04",
+          264951.7866077002
+        ],
+        [
+          "Grid A0.75 D04",
+          262243.10280758014
+        ],
+        [
+          "Grid A0.75 D02",
+          261430.90251781794
+        ],
+        [
+          "Grid A1.0 D02",
+          257318.7300000636
+        ],
+        [
+          "Grid A0.5 D02",
+          252495.82376966666
+        ]
+      ],
+      "paced_ranking_top5": [
+        [
+          "Grid A0.5 D02",
+          222064.02614604702
+        ],
+        [
+          "Grid A0.5 D04",
+          220522.6766494246
+        ],
+        [
+          "Grid A0.75 D02",
+          200836.3353273054
+        ],
+        [
+          "Grid A0.5 D06",
+          196895.69159869364
+        ],
+        [
+          "Grid A0.75 D04",
+          196147.92287192974
+        ]
+      ]
+    }
+  }
+}

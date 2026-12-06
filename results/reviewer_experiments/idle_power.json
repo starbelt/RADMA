@@ -1,0 +1,84 @@
+{
+  "formula": "P = (5 V - (Ch1-Ch2)) * (Ch1-Ch2) / R_shunt; time-weighted trapezoid mean",
+  "idle_capture": {
+    "n_samples": 64821,
+    "duration_s": 2.07424,
+    "sample_period_s": 3.2000000000032e-05,
+    "mean_v_shunt_mV": 10.550593171965875,
+    "digital_edges": 0,
+    "stored_idle_csv_W": 0.7067105332489446,
+    "mean_W_R0.2": 0.26315886693921636,
+    "mean_W_R0.1": 0.5263177338784327
+  },
+  "between_inference_R0.2": {
+    "EfficientNet-EdgeTpu (M)": {
+      "gpio_low_mean_W": 0.5758803721978015,
+      "gpio_high_mean_W": 0.9017639163740723,
+      "busy_frac": 0.8448004648865881
+    },
+    "EfficientNet-EdgeTpu (S)": {
+      "gpio_low_mean_W": 0.5572680428213239,
+      "gpio_high_mean_W": 1.0288803125912205,
+      "busy_frac": 0.6750302490648352
+    },
+    "Inception V1": {
+      "gpio_low_mean_W": 0.5575577597515595,
+      "gpio_high_mean_W": 0.805035905577318,
+      "busy_frac": 0.7620123157495692
+    },
+    "Inception V2": {
+      "gpio_low_mean_W": 0.5102256520912999,
+      "gpio_high_mean_W": 0.678650721228034,
+      "busy_frac": 0.9555603639357413
+    },
+    "MobileNet V1 (.75)": {
+      "gpio_low_mean_W": 0.495582194622692,
+      "gpio_high_mean_W": 0.7185316268482417,
+      "busy_frac": 0.5646194766121768
+    },
+    "MobileNet V1 (0.25)": {
+      "gpio_low_mean_W": 0.5058614873181204,
+      "gpio_high_mean_W": 0.6542521595449297,
+      "busy_frac": 0.4645715550711804
+    },
+    "MobileNet V1 (0.50)": {
+      "gpio_low_mean_W": 0.4979384564051434,
+      "gpio_high_mean_W": 0.6699840592347122,
+      "busy_frac": 0.5278397974939666
+    },
+    "MobileNet V1 (1.0)": {
+      "gpio_low_mean_W": 0.5027759931190567,
+      "gpio_high_mean_W": 0.7571708021339926,
+      "busy_frac": 0.6035713677542401
+    },
+    "MobileNet V1 (TF_ver_2.0)": {
+      "gpio_low_mean_W": 0.5313218773594299,
+      "gpio_high_mean_W": 0.7822201585136774,
+      "busy_frac": 0.6261659879803935
+    },
+    "MobileNet V2": {
+      "gpio_low_mean_W": 0.48884303916193345,
+      "gpio_high_mean_W": 0.7314046134216959,
+      "busy_frac": 0.6547346210824878
+    },
+    "MobileNet V2 (TF_ver_2.0)": {
+      "gpio_low_mean_W": 0.476154085652275,
+      "gpio_high_mean_W": 0.7040239666899761,
+      "busy_frac": 0.6569966723279985
+    },
+    "MobileNet V3": {
+      "gpio_low_mean_W": 0.5044156140298552,
+      "gpio_high_mean_W": 0.8017456467200863,
+      "busy_frac": 0.6461073230457453
+    }
+  },
+  "between_inference_R0.2_mean_W": 0.5169853812108742,
+  "between_inference_R0.2_range_W": [
+    0.476154085652275,
+    0.5758803721978015
+  ],
+  "shunt_check": {
+    "MobileNetV1_1.0_mJ_recomputed_R0.2": 11.373860058205938,
+    "json_mJ": 11.3738600582
+  }
+}

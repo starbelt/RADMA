@@ -1,0 +1,200 @@
+{
+  "scipy_version": "1.18.1",
+  "method": "highs (scipy.optimize.linprog)",
+  "aggregation": "none (1 s epochs, identical to the simulator)",
+  "non_dominated_models": [
+    "Grid A0.25 D02",
+    "Grid A0.5 D02",
+    "Grid A0.5 D04",
+    "Grid A0.75 D02",
+    "Grid A0.75 D04",
+    "Grid A1.0 D02",
+    "Grid A1.0 D04",
+    "Grid A1.25 D02",
+    "Grid A1.25 D06",
+    "Grid A1.5 D02",
+    "Grid A1.5 D06",
+    "Grid A1.5 D08",
+    "Grid A1.5 D10"
+  ],
+  "orbits": {
+    "SSO": {
+      "lp_E_dis_floor": {
+        "objective": 329809.850584463,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "wall_s": 140.53843712806702,
+        "n_vars": 250260,
+        "n_rows": 50052,
+        "nnz": 700727,
+        "processed_infs": 642663.5289431677,
+        "demand_served_frac": 1.0000000000000002,
+        "spill_j": 0.0,
+        "final_E_j": 2430.0,
+        "min_E_j": 2430.0,
+        "model_share_of_infs": {
+          "Grid A0.75 D04": 0.5186311050974881,
+          "Grid A1.0 D04": 0.4813105289138381
+        }
+      },
+      "lp_all36_E_dis_floor": {
+        "objective": 329809.8505844631,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "wall_s": 230.33739399909973,
+        "n_vars": 633992,
+        "n_rows": 50052,
+        "nnz": 1851923,
+        "processed_infs": 642663.5289431675,
+        "demand_served_frac": 1.0,
+        "spill_j": 0.0,
+        "final_E_j": 2430.0,
+        "min_E_j": 2430.0,
+        "model_share_of_infs": {
+          "Grid A0.75 D04": 0.5186311050974897,
+          "Grid A1.0 D04": 0.48131052891383663
+        }
+      },
+      "lp_lowest_policy_floor": {
+        "objective": 334741.12579016475,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "wall_s": 129.19162702560425,
+        "n_vars": 250260,
+        "n_rows": 50052,
+        "nnz": 700727,
+        "processed_infs": 642663.5289431677,
+        "demand_served_frac": 1.0000000000000002,
+        "spill_j": 0.0,
+        "final_E_j": 2105.9999999998035,
+        "min_E_j": 2105.9999999998035,
+        "model_share_of_infs": {
+          "Grid A0.75 D04": 0.2471664292691202,
+          "Grid A1.0 D04": 0.7527752047422069
+        },
+        "floor_soc_frac": 0.3899999999999636
+      },
+      "pct_of_bound": {
+        "radma_free": 99.09284366420775,
+        "best_static (Grid A1.0 D02)": 98.68913206945814,
+        "best_paced (Grid A1.0 D02)": 98.63442721173458,
+        "static Grid A1.25 D06": 78.24926419425631,
+        "paced Grid A1.25 D06": 77.60468476041824,
+        "static Grid A0.25 D02": 66.60800097462037,
+        "static Grid A1.5 D10": 9.257806436662461
+      },
+      "pct_of_lowest_floor_bound": {
+        "radma_free": 97.63304668864848,
+        "best_static (Grid A1.0 D02)": 97.23528241504962,
+        "best_paced (Grid A1.0 D02)": 97.18138344787174,
+        "static Grid A1.25 D06": 77.09652667067091,
+        "paced Grid A1.25 D06": 76.46144292868333,
+        "static Grid A0.25 D02": 65.62675798294386,
+        "static Grid A1.5 D10": 9.121424056897993
+      },
+      "sim_reference": {
+        "radma_free": 326817.9596288191,
+        "best_static": {
+          "model": "Grid A1.0 D02",
+          "cum_correct_infs": 325486.4790213832,
+          "radma_improvement_pct": 0.40907401482209976
+        },
+        "best_paced": {
+          "model": "Grid A1.0 D02",
+          "cum_correct_infs": 325306.0570118627,
+          "radma_improvement_pct": 0.46476313132443586
+        },
+        "total_demand": 642663.5289431675
+      }
+    },
+    "eLEO": {
+      "lp_E_dis_floor": {
+        "objective": 545196.3872013072,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "wall_s": 109.82086205482483,
+        "n_vars": 250245,
+        "n_rows": 50049,
+        "nnz": 700685,
+        "processed_infs": 1048443.8463705035,
+        "demand_served_frac": 0.8956256501174201,
+        "spill_j": 0.0,
+        "final_E_j": 2430.0,
+        "min_E_j": 2430.0,
+        "model_share_of_infs": {
+          "Grid A0.75 D02": 0.45185370210774045,
+          "Grid A1.25 D06": 0.42789944601961627,
+          "Grid A1.5 D02": 0.07496134135337355,
+          "Grid A1.5 D06": 0.04528551051924767
+        }
+      },
+      "lp_all36_E_dis_floor": {
+        "objective": 545196.3872013072,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "wall_s": 246.847740650177,
+        "n_vars": 633954,
+        "n_rows": 50049,
+        "nnz": 1851812,
+        "processed_infs": 1048443.8463705035,
+        "demand_served_frac": 0.8956256501174201,
+        "spill_j": 0.0,
+        "final_E_j": 2430.0,
+        "min_E_j": 2430.0,
+        "model_share_of_infs": {
+          "Grid A0.75 D02": 0.45185370210774045,
+          "Grid A1.25 D06": 0.42789944601961616,
+          "Grid A1.5 D02": 0.07496134135337355,
+          "Grid A1.5 D06": 0.04528551051924802
+        }
+      },
+      "lp_lowest_policy_floor": {
+        "objective": 545196.4504343559,
+        "status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+        "wall_s": 117.41491651535034,
+        "n_vars": 250245,
+        "n_rows": 50049,
+        "nnz": 700685,
+        "processed_infs": 1048443.8463705035,
+        "demand_served_frac": 0.8956256501174201,
+        "spill_j": 0.0,
+        "final_E_j": 2429.5996386770694,
+        "min_E_j": 2429.5996386770694,
+        "model_share_of_infs": {
+          "Grid A0.75 D02": 0.45185370210774045,
+          "Grid A1.25 D06": 0.4278907881011462,
+          "Grid A1.5 D02": 0.07496134135337355,
+          "Grid A1.5 D06": 0.04529416843771773
+        },
+        "floor_soc_frac": 0.4499258590142721
+      },
+      "pct_of_bound": {
+        "radma_free": 99.7501677636196,
+        "best_static (Grid A1.5 D02)": 96.07682673713654,
+        "best_paced (Grid A1.0 D04)": 95.51138126172407,
+        "static Grid A1.25 D06": 93.8526867459112,
+        "paced Grid A1.25 D06": 91.75778641609216,
+        "static Grid A0.25 D02": 69.12172659088174,
+        "static Grid A1.5 D10": 10.226064049542732
+      },
+      "pct_of_lowest_floor_bound": {
+        "radma_free": 99.75015619438211,
+        "best_static (Grid A1.5 D02)": 96.07681559394099,
+        "best_paced (Grid A1.0 D04)": 95.51137018411009,
+        "static Grid A1.25 D06": 93.85267586067616,
+        "paced Grid A1.25 D06": 91.75777577382813,
+        "static Grid A0.25 D02": 69.12171857399626,
+        "static Grid A1.5 D10": 10.226062863501983
+      },
+      "sim_reference": {
+        "radma_free": 543834.310874497,
+        "best_static": {
+          "model": "Grid A1.5 D02",
+          "cum_correct_infs": 523807.388308528,
+          "radma_improvement_pct": 3.8233371680074493
+        },
+        "best_paced": {
+          "model": "Grid A1.0 D04",
+          "cum_correct_infs": 520724.6000049859,
+          "radma_improvement_pct": 4.437990997408198
+        },
+        "total_demand": 1170627.31090054
+      }
+    }
+  }
+}
